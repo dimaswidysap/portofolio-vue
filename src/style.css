@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@utility shadow-card {
+  box-shadow:
+    0 2px 4px -1px rgba(0, 0, 0, 0.12),
+    0 6px 8px -2px rgba(0, 0, 0, 0.18);
+}
+
+@theme {
+  --color-background: #181c23;
+  --color-secondary: #222831;
+  --color-primary: #b6b6b6;
+  --color-secondary-accent: #60a5fa;
+  --color-highlight: #3a506b;
+  --color-footer: #000000;
+
+  /* Custom Fonts */
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-lato: "Lato", sans-serif;
+
+  /* Mengatur Poppins sebagai font default */
+  --font-sans: "Poppins", sans-serif;
+}
