@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import MainLayout from "@/layouts/MainLayout.vue";
 import HomeView from "@/views/HomeView.vue";
-import IllustratorView from "@/views/IllustratorView.vue";
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -15,9 +14,24 @@ const router = createRouter({
           component: HomeView,
         },
         {
-          path: "illustrator", // URL: /illustrator
+          path: "illustrator",
           name: "illustrator",
           component: () => import("@/views/IllustratorView.vue"),
+        },
+        {
+          path: "Frontend",
+          name: "Frontend",
+          component: () => import("@/views/FrontendView.vue"),
+        },
+        {
+          path: "Aboutme",
+          name: "About Me",
+          component: () => import("@/views/AboutmeView.vue"),
+        },
+        {
+          path: "Contact",
+          name: "Contact",
+          component: () => import("@/views/ContactView.vue"),
         },
       ],
     },
