@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import fotoProfil from "@/assets/images/foto-home.webp";
+import HomeChar from "@/components/HomeChar.vue";
+import Carousel from "@/components/Carousel.vue";
 const name = ["W", "I", "D", "Y"];
 const styles = [
   " -rotate-6",
@@ -45,17 +47,18 @@ const styles = [
     <section class="hidden md:flex h-full w-full"></section>
     <!-- tampilan sekilas keahlian -->
     <section class="h-screen w-full relative">
+      <!-- teks (layer 1 atas ) -->
       <section class="h-full w-full absolute flex justify-center items-center">
         <span
-          class="inline-flex h-1/2 w-0.5 bg-foreground absolute top-0"
+          class="inline-flex z-2 h-1/2 w-0.5 bg-foreground absolute top-0"
         ></span>
         <div
-          class="bg-foreground relative z-2 p-6 rounded-3xl flex flex-col gap-4 border border-white/10 shadow-xl"
+          class="bg-foreground relative z-2 p-3 rounded-3xl flex flex-col gap-2 border border-white/10 shadow-xl"
         >
           <!-- Illustrator -->
           <div class="group flex items-center gap-3.5">
             <span
-              class="h-14 w-14 shrink-0 inline-flex bg-background rounded-2xl justify-center items-center border border-white/10 shadow-md group-hover:border-secondary-accent group-hover:shadow-secondary-accent/20 transition-all duration-300"
+              class="h-10 aspect-square shrink-0 inline-flex bg-background rounded-2xl justify-center items-center border border-white/10 shadow-md group-hover:border-secondary-accent group-hover:shadow-secondary-accent/20 transition-all duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -83,23 +86,21 @@ const styles = [
               >
                 Vector & Visual
               </span>
-              <p
-                class="text-2xl font-black font-montserrat leading-none mt-0.5"
-              >
+              <p class="text-xl font-black font-montserrat leading-none mt-0.5">
                 Illustrator
               </p>
             </div>
           </div>
 
           <!-- Garis Pemisah dengan Badge Tengah -->
-          <div class="relative flex items-center py-0.5">
-            <div class="flex-grow border-t border-current opacity-15"></div>
+          <div class="relative flex items-center">
+            <div class="grow border-t border-current opacity-15"></div>
             <span
               class="mx-3 text-xs font-bold tracking-widest uppercase text-secondary-accent"
             >
               &amp;
             </span>
-            <div class="flex-grow border-t border-current opacity-15"></div>
+            <div class="grow border-t border-current opacity-15"></div>
           </div>
 
           <!-- Front-End -->
@@ -107,7 +108,7 @@ const styles = [
             class="group flex flex-row-reverse items-center gap-3.5 text-right"
           >
             <span
-              class="h-14 w-14 shrink-0 inline-flex bg-background rounded-2xl justify-center items-center border border-white/10 shadow-md group-hover:border-secondary-accent group-hover:shadow-secondary-accent/20 transition-all duration-300"
+              class="h-10 aspect-square shrink-0 inline-flex bg-background rounded-2xl justify-center items-center border border-white/10 shadow-md group-hover:border-secondary-accent group-hover:shadow-secondary-accent/20 transition-all duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -126,19 +127,21 @@ const styles = [
             </span>
             <div class="flex flex-col">
               <span
-                class="text-[10px] uppercase tracking-[0.2em] opacity-60 font-semibold"
+                class="text-[9px] uppercase tracking-[0.2em] opacity-60 font-semibold"
               >
                 Web Development
               </span>
-              <p
-                class="text-2xl font-black font-montserrat leading-none mt-0.5"
-              >
+              <p class="text-xl font-black font-montserrat leading-none mt-0.5">
                 Front-End
               </p>
             </div>
           </div>
         </div>
       </section>
+      <!-- layer karakter (layer 2) -->
+      <HomeChar />
+      <!-- layer Carousel -->
+      <Carousel />
     </section>
   </section>
 </template>
