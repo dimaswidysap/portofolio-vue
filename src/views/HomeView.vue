@@ -2,6 +2,8 @@
 import fotoProfil from "@/assets/images/foto-home.webp";
 import HomeChar from "@/components/HomeChar.vue";
 import Carousel from "@/components/Carousel.vue";
+import CircleBlur from "@/components/CircleBlur.vue";
+import IconSosmed from "@/constants/sosialMedia";
 const name = ["W", "I", "D", "Y"];
 const styles = [
   " -rotate-6",
@@ -52,11 +54,11 @@ const styles = [
         class="relative h-full w-full bg-foreground rounded-4xl flex flex-col lg:flex-row"
       >
         <div
-          class="w-full h-1/2 lg:w-1/2 lg:h-full flex justify-center items-center"
+          class="relative overflow-hidden rounded-3xl w-full h-1/2 lg:w-1/2 lg:h-full flex justify-center items-center"
         >
-          <span class="inline-flex drop-shadow-2xl">
+          <span class="z-2 inline-flex font-lilita">
             <p
-              class="text-[10pc] text-secondary-accent font-black"
+              class="text-[10pc] animate-none text-secondary-accent font-black"
               v-for="(item, index) in name"
               :key="index"
               :class="styles[index]"
@@ -65,7 +67,24 @@ const styles = [
             </p>
           </span>
         </div>
-        <div class="w-full h-1/2 lg:w-1/2 lg:h-full"></div>
+        <div
+          class="w-full h-1/2 lg:w-1/2 lg:h-full flex justify-center items-center"
+        >
+          <figure class="h-full relative aspect-square">
+            <section
+              class="py-2 mb-3 w-full rounded-4xl flex justify-center items-center bottom-0 bg-secondary-accent absolute"
+            >
+              <div
+                v-for="(item, index) in IconSosmed"
+                :key="index"
+                class="h-14 scale-80 rounded-full flex justify-center items-center bg-foreground aspect-square"
+              >
+                <!-- Render SVG string menggunakan v-html -->
+                <a href="#" v-html="item.iconSvg"></a>
+              </div>
+            </section>
+          </figure>
+        </div>
       </div>
     </section>
     <!-- tampilan sekilas keahlian -->

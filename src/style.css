@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&display=swap");
 @import "tailwindcss";
 
 @utility shadow-card {
@@ -14,12 +15,13 @@
   --color-primary: #b6b6b6;
   --color-secondary-accent: #60a5fa;
   --color-highlight: #3a506b;
-  --color-footer: #000000;
+  --color-footer: #0e0e0f;
 
   /* Custom Fonts */
   --font-montserrat: "Montserrat", sans-serif;
   --font-poppins: "Poppins", sans-serif;
   --font-lato: "Lato", sans-serif;
+  --font-lilita: "Lilita One", sans-serif;
 
   /* Mengatur Poppins sebagai font default */
   --font-sans: "Poppins", sans-serif;
