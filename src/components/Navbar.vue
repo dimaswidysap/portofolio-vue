@@ -40,7 +40,7 @@ onUnmounted(() => {
     class="w-full text-[70%] md:text-[90%] lg:text-[100%] flex justify-center p-2 items-center h-16 md:h-20 fixed z-100 top-0 left-0"
   >
     <section
-      class="flex bg-foreground lg:bg-transparent px-1 lg:px-0 justify-between w-full items-center h-full rounded-2xl"
+      class="flex bg-foreground lg:bg-transparent px-1 lg:px-0 justify-between w-full items-center h-full rounded-2xl shadow-2xl lg:shadow-none"
     >
       <div class="bg-secondary-accent rounded-xl">
         <p class="py-2 px-1.5 font-black">Widy</p>
@@ -50,7 +50,7 @@ onUnmounted(() => {
       <div
         ref="navMenuRef"
         :class="isMenuOpen ? 'translate-x-0' : 'translate-x-[120%]'"
-        class="absolute lg:translate-x-0 transition-transform duration-300 ease-in-out top-full mt-2 lg:mt-0 bg-foreground right-0 mx-2 py-2 px-10 rounded-xl lg:static md:w-max"
+        class="absolute lg:translate-x-0 transition-transform duration-300 ease-in-out top-full mt-2 lg:mt-0 bg-foreground lg:shadow-2xl right-0 mx-2 py-2 px-10 rounded-xl lg:static md:w-max"
       >
         <ul class="gap-3 flex flex-col lg:flex-row items-center">
           <li v-for="item in NAV_LINKS" :key="item.path">
@@ -69,7 +69,7 @@ onUnmounted(() => {
       <div class="flex h-full items-center gap-2">
         <div>
           <a
-            class="hidden md:flex bg-foreground py-2 px-1.5 font-black rounded-xl text-secondary-accent"
+            class="hidden md:flex bg-foreground py-2 px-1.5 font-black rounded-xl text-secondary-accent lg:shadow-2xl"
             href=""
             >dimaswidysaputra41@mail.com</a
           >

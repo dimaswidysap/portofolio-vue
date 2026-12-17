@@ -55,7 +55,7 @@ onUnmounted(() => {
 
     <!-- Container 2: Portrait (9:16) -->
     <div
-      class="hidden md:flex h-[60%] aspect-9/16 scale-125 rounded-4xl bg-white/20 backdrop-blur-md border border-white/30 p-3 shadow-lg"
+      class="hidden md:flex h-[60%] translate-y-16 aspect-9/16 scale-125 rounded-4xl bg-white/20 backdrop-blur-md border border-white/30 p-3 shadow-lg"
     >
       <div
         class="relative h-full w-full bg-background rounded-3xl overflow-hidden"

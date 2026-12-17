@@ -44,7 +44,30 @@ const styles = [
       <!--  -->
     </section>
     <!-- tampilan hero tablet -->
-    <section class="hidden md:flex h-full w-full"></section>
+    <section
+      class="relative hidden md:flex h-screen w-full justify-center items-end p-[15%] lg:p-[9%]"
+    >
+      <span class="absolute h-1/2 w-0.5 bg-foreground bottom-0"></span>
+      <div
+        class="relative h-full w-full bg-foreground rounded-4xl flex flex-col lg:flex-row"
+      >
+        <div
+          class="w-full h-1/2 lg:w-1/2 lg:h-full flex justify-center items-center"
+        >
+          <span class="inline-flex drop-shadow-2xl">
+            <p
+              class="text-[10pc] text-secondary-accent font-black"
+              v-for="(item, index) in name"
+              :key="index"
+              :class="styles[index]"
+            >
+              {{ item }}
+            </p>
+          </span>
+        </div>
+        <div class="w-full h-1/2 lg:w-1/2 lg:h-full"></div>
+      </div>
+    </section>
     <!-- tampilan sekilas keahlian -->
     <section class="h-screen w-full relative">
       <!-- teks (layer 1 atas ) -->
