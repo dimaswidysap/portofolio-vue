@@ -2,10 +2,8 @@
 import charFirst from "@/assets/images/hellcatmobil.webp";
 import charSecond from "@/assets/images/moonknight.webp";
 </script>
-
 <template>
-  <section class="relative w-full h-screen md:h-[130vh] overflow-hidden">
-    <!-- Section Text Marquee -->
+  <section class="h-[110vh] w-full lg:aspect-16/10 lg:h-max relative">
     <section
       class="absolute md:hidden h-full w-full inset-0 pointer-events-none flex flex-col mt-32"
     >
@@ -113,12 +111,13 @@ import charSecond from "@/assets/images/moonknight.webp";
         </div>
       </div>
     </section>
-
-    <!-- Karakter Pertama -->
-    <section class="absolute h-full w-full inset-0">
-      <div class="relative h-full aspect-square">
+    <!-- karakter pertama -->
+    <section class="w-full h-full absolute inset-0">
+      <figure
+        class="relative w-full lg:h-full lg:w-max aspect-square mt-20 lg:mt-0"
+      >
         <span
-          class="absolute hidden md:flex mt-32 text-[10pc] ml-10 lg:ml-4 font-lilita left-0 text-foreground"
+          class="absolute hidden md:flex mt-10 text-[6pc] lg:translate-x-1/4 lg:mt-40 ml-10 lg:ml-4 font-lilita left-0 text-foreground"
           ><p
             class="px-2 lg:z-2 relative border-secondary-accent rotate-6 lg:rotate-2 border-2 inline-flex"
           >
@@ -136,34 +135,30 @@ import charSecond from "@/assets/images/moonknight.webp";
               class="inline-flex h-5 aspect-square absolute bg-foreground bottom-0 right-0 translate-1/2 translate-y-1/2"
             ></span></p
         ></span>
-        <span
-          class="absolute h-200 w-[20rem] bg-secondary top-1/4 rotate-55"
-        ></span>
         <img
           :src="charFirst"
-          alt="character"
-          class="object-cover lg:relative lg:z-3 anim-char-first"
+          alt="charFirst"
+          class="object-cover scale-150 lg:scale-100 anim-char-first"
         />
-      </div>
+      </figure>
     </section>
-
-    <!-- Karakter Kedua -->
-    <section class="absolute inset-0 h-full w-full flex lg:justify-end">
-      <div class="w-full lg:h-full lg:w-max aspect-square absolute bottom-0">
+    <!-- karakter kedua -->
+    <section class="w-full h-full absolute inset-0 flex justify-end items-end">
+      <figure
+        class="w-full lg:h-full lg:w-max aspect-square relative flex justify-center lg:justify-start lg:items-center"
+      >
         <span
-          class="inline-flex absolute h-full aspect-square lg:h-[70%] lg:bottom-0 lg:right-0 lg:-translate-x-1/4 bg-background/80 blur-2xl rounded-[40%]"
-        >
-        </span>
+          class="inline-flex w-[70%] md:w-1/2 md:translate-y-1/5 aspect-square lg:translate-x-1/5 bg-background blur-2xl rounded-4xl rotate-45 absolute"
+        ></span>
         <img
           :src="charSecond"
-          alt="character"
-          class="z-2 relative object-cover anim-char-second"
+          alt="charSecond"
+          class="relative z-1 object-cover anim-char-second"
         />
-      </div>
+      </figure>
     </section>
   </section>
 </template>
-
 <style scoped>
 /* Animasi Text Marquee ke Kiri */
 .marquee-track {

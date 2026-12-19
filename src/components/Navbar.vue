@@ -37,7 +37,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="w-full text-[70%] md:text-[90%] lg:text-[100%] flex justify-center p-2 items-center h-16 md:h-20 fixed z-100 top-0 left-0"
+    class="w-full text-[70%] md:text-[90%] flex justify-center p-2 items-center h-16 md:h-20 fixed z-100 top-0 left-0"
   >
     <section
       class="flex bg-foreground lg:bg-transparent px-1 lg:px-0 justify-between w-full items-center h-full rounded-2xl shadow-2xl lg:shadow-none"

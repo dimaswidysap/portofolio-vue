@@ -70,17 +70,19 @@ const styles = [
         <div
           class="w-full h-1/2 lg:w-1/2 lg:h-full flex justify-center items-center"
         >
-          <figure class="h-full relative aspect-square">
+          <figure
+            class="h-full w-full relative aspect-square flex justify-center"
+          >
             <section
-              class="py-2 mb-3 w-full rounded-4xl flex justify-center items-center bottom-0 bg-secondary-accent absolute"
+              class="py-2 mb-3 w-[90%] rounded-4xl flex justify-center items-center bottom-0 gap-1.5 bg-secondary-accent absolute"
             >
               <div
                 v-for="(item, index) in IconSosmed"
                 :key="index"
-                class="h-14 scale-80 rounded-full flex justify-center items-center bg-foreground aspect-square"
+                class="h-10 rounded-full flex justify-center items-center bg-foreground aspect-square"
               >
                 <!-- Render SVG string menggunakan v-html -->
-                <a href="#" v-html="item.iconSvg"></a>
+                <a :href="item.href" target="_blank" v-html="item.iconSvg"></a>
               </div>
             </section>
           </figure>
