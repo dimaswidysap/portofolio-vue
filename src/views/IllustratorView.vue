@@ -1,164 +1,182 @@
 <script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import charFirst from "@/assets/images/hellcatmobil.webp";
 import charSecond from "@/assets/images/moonknight.webp";
-</script>
-<template>
-  <section class="h-[110vh] w-full lg:aspect-16/10 lg:h-max relative">
-    <section
-      class="absolute md:hidden h-full w-full inset-0 pointer-events-none flex flex-col mt-32"
-    >
-      <!-- Marquee 1 (Bergerak ke Kiri) -->
-      <div class="w-full overflow-hidden flex items-center">
-        <div class="marquee-track flex whitespace-nowrap">
-          <!-- Set Teks 1 -->
-          <div class="flex items-center shrink-0">
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-          </div>
-          <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
-          <div class="flex items-center shrink-0" aria-hidden="true">
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-          </div>
-        </div>
-      </div>
+import CardIllustrator from "@/components/CardIllustrator.vue";
 
-      <!-- Marquee 2 (Bergerak ke Kanan / Berlawanan Arah) -->
-      <div class="w-full overflow-hidden flex items-center mt-2">
-        <div class="marquee-track-reverse flex whitespace-nowrap">
-          <!-- Set Teks 1 -->
-          <div class="flex items-center shrink-0">
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-          </div>
-          <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
-          <div class="flex items-center shrink-0" aria-hidden="true">
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
-            <p
-              class="text-7xl px-8 font-lilita font-black text-foreground tracking-tight"
-            >
-              PORTOFOLIO 2027
-            </p>
+const bgText = "PORTOFOLIO 2027";
+const bgTextStyle =
+  "text-7xl px-8 font-lilita font-black text-foreground tracking-tight";
+
+const wrapperRef = ref<HTMLElement | null>(null);
+const heroRef = ref<HTMLElement | null>(null);
+const scrollOffset = ref(0);
+const progress = ref(0);
+
+let rafId = 0;
+
+const updateParallax = () => {
+  rafId = 0;
+  if (!wrapperRef.value || !heroRef.value) return;
+
+  const rect = wrapperRef.value.getBoundingClientRect();
+  const heroHeight = heroRef.value.offsetHeight || window.innerHeight;
+  const clamped = Math.min(Math.max(0, -rect.top), heroHeight);
+
+  scrollOffset.value = clamped;
+  progress.value = heroHeight > 0 ? clamped / heroHeight : 0;
+};
+
+const onScroll = () => {
+  if (!rafId) {
+    rafId = requestAnimationFrame(updateParallax);
+  }
+};
+
+const marqueeParallaxStyle = computed(() => ({
+  transform: `translate3d(0, ${scrollOffset.value * 0.12}px, 0)`,
+}));
+
+const charFirstParallaxStyle = computed(() => ({
+  transform: `translate3d(0, ${scrollOffset.value * 0.28}px, 0) scale(${1 - progress.value * 0.05})`,
+}));
+
+const charSecondParallaxStyle = computed(() => ({
+  transform: `translate3d(0, ${scrollOffset.value * 0.16}px, 0) scale(${1 - progress.value * 0.03})`,
+}));
+
+onMounted(() => {
+  updateParallax();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onScroll);
+  if (rafId) cancelAnimationFrame(rafId);
+});
+</script>
+
+<template>
+  <!-- Wrapper tanpa overflow-hidden agar sticky tetap bekerja -->
+  <div ref="wrapperRef" class="relative w-full">
+    <!-- Hero display dibuat sticky di z-0 (stacking context terpisah) -->
+    <section
+      ref="heroRef"
+      class="sticky top-0 z-0 h-[110vh] w-full lg:aspect-16/10 lg:h-max overflow-hidden"
+    >
+      <section
+        class="absolute md:hidden h-full w-full inset-0 pointer-events-none flex flex-col mt-32 will-change-transform"
+        :style="marqueeParallaxStyle"
+      >
+        <!-- Marquee 1 (Bergerak ke Kiri) -->
+        <div class="w-full overflow-hidden flex items-center">
+          <div class="marquee-track flex whitespace-nowrap">
+            <!-- Set Teks 1 -->
+            <div class="flex items-center shrink-0">
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+            </div>
+            <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
+            <div class="flex items-center shrink-0" aria-hidden="true">
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- karakter pertama -->
-    <section class="w-full h-full absolute inset-0">
-      <figure
-        class="relative w-full lg:h-full lg:w-max aspect-square mt-20 lg:mt-0"
+
+        <!-- Marquee 2 (Bergerak ke Kanan / Berlawanan Arah) -->
+        <div class="w-full overflow-hidden flex items-center mt-2">
+          <div class="marquee-track-reverse flex whitespace-nowrap">
+            <!-- Set Teks 1 -->
+            <div class="flex items-center shrink-0">
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+            </div>
+            <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
+            <div class="flex items-center shrink-0" aria-hidden="true">
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+              <p :class="bgTextStyle">{{ bgText }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- karakter pertama -->
+      <section
+        class="w-full h-full absolute inset-0 will-change-transform"
+        :style="charFirstParallaxStyle"
       >
-        <span
-          class="absolute hidden md:flex mt-10 text-[6pc] lg:translate-x-1/4 lg:mt-40 ml-10 lg:ml-4 font-lilita left-0 text-foreground"
-          ><p
-            class="px-2 lg:z-2 relative border-secondary-accent rotate-6 lg:rotate-2 border-2 inline-flex"
-          >
-            2027
-            <span
-              class="inline-flex h-5 aspect-square absolute bg-foreground top-0 left-0 -translate-1/2 -translate-y-1/2"
-            ></span>
-            <span
-              class="inline-flex h-5 aspect-square absolute bg-foreground bottom-0 left-0 -translate-1/2 translate-y-1/2"
-            ></span>
-            <span
-              class="inline-flex h-5 aspect-square absolute bg-foreground top-0 right-0 translate-1/2 -translate-y-1/2"
-            ></span>
-            <span
-              class="inline-flex h-5 aspect-square absolute bg-foreground bottom-0 right-0 translate-1/2 translate-y-1/2"
-            ></span></p
-        ></span>
-        <img
-          :src="charFirst"
-          alt="charFirst"
-          class="object-cover scale-150 lg:scale-100 anim-char-first"
-        />
-      </figure>
-    </section>
-    <!-- karakter kedua -->
-    <section class="w-full h-full absolute inset-0 flex justify-end items-end">
-      <figure
-        class="w-full lg:h-full lg:w-max aspect-square relative flex justify-center lg:justify-start lg:items-center"
+        <figure
+          class="relative w-full lg:h-full lg:w-max aspect-square mt-20 lg:mt-0"
+        >
+          <span
+            class="absolute hidden md:flex mt-10 text-[6pc] lg:translate-x-1/4 lg:mt-40 ml-10 lg:ml-4 font-lilita left-0 text-foreground"
+            ><p
+              class="px-2 lg:z-2 relative border-secondary-accent rotate-6 lg:rotate-2 border-2 inline-flex"
+            >
+              2027
+              <span
+                class="inline-flex h-5 aspect-square absolute bg-foreground top-0 left-0 -translate-1/2 -translate-y-1/2"
+              ></span>
+              <span
+                class="inline-flex h-5 aspect-square absolute bg-foreground bottom-0 left-0 -translate-1/2 translate-y-1/2"
+              ></span>
+              <span
+                class="inline-flex h-5 aspect-square absolute bg-foreground top-0 right-0 translate-1/2 -translate-y-1/2"
+              ></span>
+              <span
+                class="inline-flex h-5 aspect-square absolute bg-foreground bottom-0 right-0 translate-1/2 translate-y-1/2"
+              ></span></p
+          ></span>
+          <img
+            :src="charFirst"
+            alt="charFirst"
+            class="object-cover scale-150 lg:scale-100 anim-char-first"
+          />
+        </figure>
+      </section>
+
+      <!-- karakter kedua -->
+      <section
+        class="w-full h-full absolute inset-0 flex justify-end items-end will-change-transform"
+        :style="charSecondParallaxStyle"
       >
-        <span
-          class="inline-flex w-[70%] md:w-1/2 md:translate-y-1/5 aspect-square lg:translate-x-1/5 bg-background blur-2xl rounded-4xl rotate-45 absolute"
-        ></span>
-        <img
-          :src="charSecond"
-          alt="charSecond"
-          class="relative z-1 object-cover anim-char-second"
-        />
-      </figure>
+        <figure
+          class="w-full lg:h-full lg:w-max aspect-square relative flex justify-center lg:justify-start lg:items-center"
+        >
+          <span
+            class="inline-flex w-[70%] md:w-1/2 md:translate-y-1/5 aspect-square lg:translate-x-1/5 bg-background blur-2xl rounded-4xl rotate-45 absolute"
+          ></span>
+          <img
+            :src="charSecond"
+            alt="charSecond"
+            class="relative z-1 object-cover anim-char-second"
+          />
+        </figure>
+      </section>
+
+      <!-- Overlay gelap halus saat mulai tertutup card -->
+      <div
+        class="absolute inset-0 z-3 pointer-events-none bg-black"
+        :style="{ opacity: progress * 0.35 }"
+      ></div>
     </section>
-  </section>
+
+    <!-- Card naik dan menutupi hero -->
+    <CardIllustrator />
+  </div>
 </template>
+
 <style scoped>
 /* Animasi Text Marquee ke Kiri */
 .marquee-track {
