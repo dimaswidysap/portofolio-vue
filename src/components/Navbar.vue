@@ -45,18 +45,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- pointer-events-none agar area kosong antar-island di desktop tidak memblokir klik di belakangnya -->
+  <!-- pointer-events-none agar ruang antar-island di desktop tidak memblokir klik di belakangnya -->
   <header
-    class="fixed inset-x-0 top-0 z-100 flex h-16 md:h-20 items-center justify-center px-3 pt-2 md:px-6 md:pt-3 pointer-events-none"
+    class="fixed inset-x-0 top-0 z-100 flex h-18 md:h-22 items-center justify-center px-3 pt-2 md:px-6 md:pt-3 pointer-events-none"
   >
     <section
-      class="relative pointer-events-auto lg:pointer-events-none flex h-12 w-full items-center justify-between rounded-xl border-2 border-background bg-foreground px-1.5 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.35)] lg:border-0 lg:bg-transparent lg:px-0 lg:shadow-none xl:grid xl:grid-cols-[1fr_auto_1fr]"
+      class="nav-3d relative pointer-events-auto lg:pointer-events-none flex h-12 max-lg:pb-[3px] w-full items-center justify-between rounded-xl bg-foreground px-2 lg:h-auto lg:bg-transparent lg:px-0 lg:shadow-none xl:grid xl:grid-cols-[1fr_auto_1fr]"
     >
       <!-- Brand Mark -->
       <RouterLink
         to="/"
         @click="closeMenu"
-        class="pointer-events-auto inline-flex h-9 lg:h-11 items-center rounded-lg bg-secondary-accent px-3.5 font-lilita text-base lg:text-lg tracking-wide text-foreground transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-accent lg:border-2 lg:border-background lg:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.35)] xl:justify-self-start"
+        class="nav-3d nav-3d-accent nav-3d-brand nav-3d-interactive pointer-events-auto inline-flex h-8 lg:h-11 items-center rounded-lg bg-secondary-accent px-3.5 font-lilita text-base lg:text-lg tracking-wide text-foreground [text-shadow:0_1.5px_0_rgba(24,28,35,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent xl:justify-self-start"
       >
         Widy
       </RouterLink>
@@ -71,10 +71,10 @@ onUnmounted(() => {
             ? 'opacity-100 translate-y-0 pointer-events-auto visible'
             : 'opacity-0 -translate-y-2 pointer-events-none invisible'
         "
-        class="pointer-events-auto absolute right-0 top-full mt-2 min-w-48 rounded-xl border-2 border-background bg-foreground px-5 py-4 text-background shadow-[0_10px_24px_-8px_rgba(0,0,0,0.38)] transition-all duration-200 ease-out lg:static lg:visible lg:mt-0 lg:flex lg:h-11 lg:min-w-0 lg:translate-y-0 lg:items-center lg:px-6 lg:py-0 lg:opacity-100 lg:pointer-events-auto lg:transition-none xl:justify-self-center"
+        class="nav-3d pointer-events-auto absolute right-0 top-full mt-3.5 min-w-48 rounded-xl bg-foreground px-4 py-4 text-background transition-all duration-200 ease-out lg:static lg:visible lg:mt-0 lg:flex lg:h-11 lg:min-w-0 lg:translate-y-0 lg:items-center lg:px-3 lg:py-0 lg:opacity-100 lg:pointer-events-auto lg:transition-none xl:justify-self-center"
       >
         <ul
-          class="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:gap-6"
+          class="flex flex-col items-start gap-2.5 lg:flex-row lg:items-center lg:gap-1.5"
         >
           <li
             v-for="item in NAV_LINKS"
@@ -84,7 +84,7 @@ onUnmounted(() => {
             <RouterLink
               :to="item.path"
               @click="closeMenu"
-              class="relative inline-flex w-full items-center py-1 font-montserrat text-xs md:text-sm font-extrabold tracking-wide whitespace-nowrap transition-colors hover:text-secondary-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent aria-[current=page]:text-secondary-accent after:content-[''] after:absolute after:left-0 lg:after:left-1/2 lg:after:-translate-x-1/2 after:-bottom-0.5 lg:after:-bottom-1 after:h-1.5 after:w-1.5 after:bg-secondary-accent after:opacity-0 aria-[current=page]:after:opacity-100 lg:w-auto lg:py-0"
+              class="nav-3d-link inline-flex w-fit items-center rounded-lg px-3 py-1.5 lg:py-1 font-montserrat text-xs md:text-sm font-extrabold tracking-wide whitespace-nowrap transition-colors hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
             >
               {{ item.label }}
             </RouterLink>
@@ -94,31 +94,32 @@ onUnmounted(() => {
 
       <!-- CTA & Hamburger -->
       <div
-        class="pointer-events-auto flex items-center gap-1.5 xl:justify-self-end"
+        class="pointer-events-auto flex items-center gap-2 xl:justify-self-end"
       >
         <a
           href="mailto:dimaswidysaputra41@mail.com"
-          class="hidden md:inline-flex h-9 lg:h-11 items-center rounded-lg lg:rounded-xl bg-background lg:bg-foreground px-3.5 font-montserrat text-xs xl:text-sm font-extrabold tracking-tight text-secondary-accent whitespace-nowrap transition-colors hover:bg-secondary-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-accent lg:border-2 lg:border-background lg:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.35)]"
+          class="nav-3d nav-3d-email nav-3d-interactive hidden md:inline-flex h-8 lg:h-11 items-center rounded-lg lg:rounded-xl bg-background lg:bg-foreground px-3.5 font-montserrat text-xs xl:text-sm font-extrabold tracking-tight text-secondary-accent lg:text-[#2f74cc] whitespace-nowrap lg:hover:bg-secondary-accent lg:hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
         >
           dimaswidysaputra41@mail.com
         </a>
 
         <a
           href="mailto:dimaswidysaputra41@mail.com?subject=Book%20a%20Call"
-          class="inline-flex md:hidden h-9 items-center rounded-lg bg-secondary-accent px-3 font-montserrat text-xs font-extrabold text-foreground whitespace-nowrap transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-accent"
+          class="nav-3d nav-3d-accent nav-3d-sm nav-3d-interactive inline-flex md:hidden h-8 items-center rounded-lg bg-secondary-accent px-3 font-montserrat text-xs font-extrabold text-foreground [text-shadow:0_1px_0_rgba(24,28,35,0.45)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
         >
           Book a Call
         </a>
 
-        <!-- Tombol Hamburger 4-dot morph ke X simetris -->
+        <!-- Tombol Hamburger 4-dot morph ke X (tetap tertekan saat menu terbuka) -->
         <button
           ref="hamburgerBtnRef"
           type="button"
           @click="toggleMenu"
+          :data-pressed="isMenuOpen"
           aria-label="Toggle Menu"
           aria-controls="mobile-nav"
           :aria-expanded="isMenuOpen"
-          class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-background transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-accent lg:hidden"
+          class="nav-3d nav-3d-dark nav-3d-sm nav-3d-interactive flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent lg:hidden"
         >
           <span class="relative block h-4 w-4" aria-hidden="true">
             <span
@@ -159,3 +160,155 @@ onUnmounted(() => {
     </section>
   </header>
 </template>
+
+<style scoped>
+@layer components {
+  /* Dasar efek 3D keycap/balok: terbaca di background gelap maupun terang */
+  .nav-3d {
+    --btn-depth: 4px;
+    --btn-side: #c2bfb6;
+    --btn-rim: rgba(255, 255, 255, 0.92);
+    --btn-outline: var(--color-background);
+    box-shadow:
+      inset 0 2px 0 0 var(--btn-rim),
+      inset 0 -1px 0 0 rgba(24, 28, 35, 0.1),
+      0 var(--btn-depth) 0 0 var(--btn-side),
+      0 0 0 2px var(--btn-outline),
+      0 var(--btn-depth) 0 2px var(--btn-outline),
+      0 calc(var(--btn-depth) + 6px) 16px -4px rgba(0, 0, 0, 0.42);
+  }
+
+  .nav-3d-accent {
+    --btn-side: #2f74cc;
+    --btn-rim: rgba(255, 255, 255, 0.55);
+  }
+
+  .nav-3d-dark {
+    --btn-side: #090b0f;
+    --btn-rim: rgba(255, 255, 255, 0.18);
+    --btn-outline: #090b0f;
+  }
+
+  .nav-3d-sm {
+    --btn-depth: 3px;
+  }
+
+  /* Transisi tekan & angkat fisik (alas tombol tetap diam) */
+  .nav-3d-interactive {
+    transition:
+      transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .nav-3d-interactive:hover {
+    --btn-depth: 6px;
+    transform: translateY(-2px);
+  }
+
+  .nav-3d-interactive:active,
+  .nav-3d-interactive[data-pressed="true"] {
+    --btn-depth: 1px;
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 2px 0 rgba(24, 28, 35, 0.22),
+      0 var(--btn-depth) 0 0 var(--btn-side),
+      0 0 0 2px var(--btn-outline),
+      0 var(--btn-depth) 0 2px var(--btn-outline),
+      0 2px 6px -2px rgba(0, 0, 0, 0.38);
+  }
+
+  .nav-3d-sm.nav-3d-interactive:hover {
+    --btn-depth: 4px;
+    transform: translateY(-1px);
+  }
+
+  .nav-3d-sm.nav-3d-interactive:active,
+  .nav-3d-sm.nav-3d-interactive[data-pressed="true"] {
+    --btn-depth: 1px;
+    transform: translateY(2px);
+  }
+
+  /* Brand mark: 3px di mobile bar, naik jadi 4px di desktop island */
+  .nav-3d-brand {
+    --btn-depth: 3px;
+  }
+
+  .nav-3d-brand.nav-3d-interactive:hover {
+    --btn-depth: 4px;
+    transform: translateY(-1px);
+  }
+
+  .nav-3d-brand.nav-3d-interactive:active {
+    --btn-depth: 1px;
+    transform: translateY(2px);
+  }
+
+  /* Tombol email: gelap di dalam bar tablet, krem mandiri di desktop */
+  .nav-3d-email {
+    --btn-depth: 3px;
+    --btn-side: #090b0f;
+    --btn-rim: rgba(255, 255, 255, 0.18);
+    --btn-outline: #090b0f;
+  }
+
+  .nav-3d-email.nav-3d-interactive:hover {
+    --btn-depth: 4px;
+    transform: translateY(-1px);
+  }
+
+  .nav-3d-email.nav-3d-interactive:active {
+    --btn-depth: 1px;
+    transform: translateY(2px);
+  }
+
+  @media (min-width: 64rem) {
+    .nav-3d-brand {
+      --btn-depth: 4px;
+    }
+
+    .nav-3d-brand.nav-3d-interactive:hover {
+      --btn-depth: 6px;
+      transform: translateY(-2px);
+    }
+
+    .nav-3d-brand.nav-3d-interactive:active {
+      --btn-depth: 1px;
+      transform: translateY(3px);
+    }
+
+    .nav-3d-email {
+      --btn-depth: 4px;
+      --btn-side: #c2bfb6;
+      --btn-rim: rgba(255, 255, 255, 0.92);
+      --btn-outline: var(--color-background);
+    }
+
+    .nav-3d-email.nav-3d-interactive:hover {
+      --btn-depth: 6px;
+      --btn-side: #2f74cc;
+      --btn-rim: rgba(255, 255, 255, 0.55);
+      --btn-outline: var(--color-background);
+      transform: translateY(-2px);
+    }
+
+    .nav-3d-email.nav-3d-interactive:active {
+      --btn-depth: 1px;
+      transform: translateY(3px);
+    }
+  }
+
+  /* Cap 3D mini untuk link navigasi yang aktif */
+  .nav-3d-link[aria-current="page"] {
+    background-color: var(--color-secondary-accent);
+    color: var(--color-foreground);
+    text-shadow: 0 1px 0 rgba(24, 28, 35, 0.45);
+    box-shadow:
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
+      0 2px 0 0 #2f74cc,
+      0 0 0 1.5px var(--color-background),
+      0 2px 0 1.5px var(--color-background);
+  }
+}
+</style>
