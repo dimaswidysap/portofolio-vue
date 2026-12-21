@@ -84,159 +84,170 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
 <template>
   <section
-    class="relative z-10 min-h-screen w-full bg-foreground text-background rounded-t-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.12)] px-5 sm:px-8 lg:px-14 py-10 lg:py-14 flex flex-col justify-between selection:bg-secondary selection:text-foreground"
+    class="card-illustrator-full-bleed relative z-10 min-h-screen bg-foreground text-background rounded-t-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.12)] flex flex-col selection:bg-secondary selection:text-foreground"
   >
-    <!-- Top Editorial Masthead -->
-    <header
-      class="w-full border-b border-background/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6"
+    <!-- Wrapper Konten (lebar tetap terkunci max-w-7xl) -->
+    <div
+      class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-8 lg:px-14 py-10 lg:py-14"
     >
-      <div class="flex flex-col gap-2">
-        <div
-          class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-background/60"
-        >
-          <span>Selected Works</span>
-          <span class="w-8 h-px bg-background/25" aria-hidden="true"></span>
-          <span>Plate 01 — {{ formatIndex(artworks.length - 1) }}</span>
-        </div>
-
-        <div class="flex items-baseline gap-4 flex-wrap">
-          <h1
-            class="font-lilita text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-tight uppercase"
-          >
-            Portofolio
-          </h1>
-
-          <!-- Vector Bounding-Box Year Badge -->
-          <span
-            class="relative inline-flex items-center px-2.5 py-0.5 font-lilita text-2xl sm:text-3xl lg:text-4xl border border-secondary-accent -rotate-2 select-none"
-          >
-            2027
-            <span
-              class="w-1.5 h-1.5 bg-background absolute -top-1 -left-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="w-1.5 h-1.5 bg-background absolute -top-1 -right-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="w-1.5 h-1.5 bg-background absolute -bottom-1 -left-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="w-1.5 h-1.5 bg-background absolute -bottom-1 -right-1"
-              aria-hidden="true"
-            ></span>
-          </span>
-        </div>
-      </div>
-
-      <div
-        class="flex md:flex-col items-center md:items-end justify-between md:justify-end gap-1 font-mono text-xs text-background/60"
+      <!-- Top Editorial Masthead -->
+      <header
+        class="w-full border-b border-background/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
-        <p class="uppercase tracking-widest">Illustration Archive</p>
-        <p class="text-[11px] text-background/45">
-          Klik karya untuk inspeksi penuh
-        </p>
-      </div>
-    </header>
-
-    <!-- Main Asymmetric Showcase Grid -->
-    <main
-      class="w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 py-10 lg:py-12 items-start"
-    >
-      <article
-        v-for="(item, idx) in artworks"
-        :key="idx"
-        class="flex flex-col gap-4 group"
-        :class="idx % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-16'"
-        @mouseenter="hoveredIndex = idx"
-        @mouseleave="hoveredIndex = null"
-      >
-        <div
-          class="flex items-baseline justify-between border-b border-background/15 pb-2.5 font-mono text-xs"
-        >
-          <div class="flex items-baseline gap-3">
-            <span class="text-background/45">{{ formatIndex(idx) }}</span>
-            <h2 class="font-lilita text-2xl sm:text-3xl tracking-wide">
-              {{ item.title }}
-            </h2>
+        <div class="flex flex-col gap-2">
+          <div
+            class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-background/60"
+          >
+            <span>Selected Works</span>
+            <span class="w-8 h-px bg-background/25" aria-hidden="true"></span>
+            <span>Plate 01 — {{ formatIndex(artworks.length - 1) }}</span>
           </div>
-          <span class="text-[11px] uppercase tracking-wider text-background/55">
-            {{ item.medium }}
-          </span>
+
+          <div class="flex items-baseline gap-4 flex-wrap">
+            <h1
+              class="font-lilita text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-tight uppercase"
+            >
+              Portofolio
+            </h1>
+
+            <!-- Vector Bounding-Box Year Badge -->
+            <span
+              class="relative inline-flex items-center px-2.5 py-0.5 font-lilita text-2xl sm:text-3xl lg:text-4xl border border-secondary-accent -rotate-2 select-none"
+            >
+              2027
+              <span
+                class="w-1.5 h-1.5 bg-background absolute -top-1 -left-1"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="w-1.5 h-1.5 bg-background absolute -top-1 -right-1"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="w-1.5 h-1.5 bg-background absolute -bottom-1 -left-1"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="w-1.5 h-1.5 bg-background absolute -bottom-1 -right-1"
+                aria-hidden="true"
+              ></span>
+            </span>
+          </div>
         </div>
-
-        <button
-          type="button"
-          @click="openLightbox(idx)"
-          :aria-label="`Perbesar ilustrasi ${item.title}`"
-          class="artwork-frame relative w-full bg-background/[0.04] border border-background/15 p-4 sm:p-8 flex items-center justify-center overflow-hidden cursor-zoom-in text-left transition-colors duration-300 group-hover:border-secondary-accent"
-          :class="
-            idx % 2 === 0 ? 'aspect-[4/3] sm:aspect-[16/11]' : 'aspect-[4/5]'
-          "
-        >
-          <!-- Corner Anchor Handles -->
-          <span class="corner-handle -top-1 -left-1" aria-hidden="true"></span>
-          <span class="corner-handle -top-1 -right-1" aria-hidden="true"></span>
-          <span
-            class="corner-handle -bottom-1 -left-1"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="corner-handle -bottom-1 -right-1"
-            aria-hidden="true"
-          ></span>
-
-          <span
-            class="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-background/35 uppercase"
-          >
-            FIG. {{ formatIndex(idx) }}
-          </span>
-          <span
-            class="absolute bottom-3 right-3 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-background/20 bg-foreground/90 text-background/80 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
-          >
-            Inspect ↗
-          </span>
-
-          <img
-            :src="item.src"
-            :alt="item.alt"
-            class="w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03]"
-            :class="{
-              'opacity-50': hoveredIndex !== null && hoveredIndex !== idx,
-            }"
-          />
-        </button>
 
         <div
-          class="flex items-center justify-between text-xs font-mono text-background/60"
+          class="flex md:flex-col items-center md:items-end justify-between md:justify-end gap-1 font-mono text-xs text-background/60"
         >
-          <span>{{ item.subtitle }}</span>
-          <span>{{ item.year }}</span>
+          <p class="uppercase tracking-widest">Illustration Archive</p>
+          <p class="text-[11px] text-background/45">
+            Klik karya untuk inspeksi penuh
+          </p>
         </div>
-      </article>
-    </main>
+      </header>
 
-    <!-- Bottom Index Strip -->
-    <footer
-      class="w-full border-t border-background/15 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-background/50"
-    >
-      <span
-        >{{ String(artworks.length).padStart(2, "0") }} Works Exhibited</span
+      <!-- Main Asymmetric Showcase Grid -->
+      <main
+        class="w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 py-10 lg:py-12 items-start"
       >
-      <div class="flex items-center gap-6">
-        <button
+        <article
           v-for="(item, idx) in artworks"
           :key="idx"
-          type="button"
-          @click="openLightbox(idx)"
-          class="hover:text-background transition-colors cursor-pointer"
+          class="flex flex-col gap-4 group"
+          :class="idx % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-16'"
+          @mouseenter="hoveredIndex = idx"
+          @mouseleave="hoveredIndex = null"
         >
-          [{{ formatIndex(idx) }}] {{ item.title }}
-        </button>
-      </div>
-    </footer>
+          <div
+            class="flex items-baseline justify-between border-b border-background/15 pb-2.5 font-mono text-xs"
+          >
+            <div class="flex items-baseline gap-3">
+              <span class="text-background/45">{{ formatIndex(idx) }}</span>
+              <h2 class="font-lilita text-2xl sm:text-3xl tracking-wide">
+                {{ item.title }}
+              </h2>
+            </div>
+            <span
+              class="text-[11px] uppercase tracking-wider text-background/55"
+            >
+              {{ item.medium }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            @click="openLightbox(idx)"
+            :aria-label="`Perbesar ilustrasi ${item.title}`"
+            class="artwork-frame relative w-full bg-background/4 border border-background/15 p-4 sm:p-8 flex items-center justify-center overflow-hidden cursor-zoom-in text-left transition-colors duration-300 group-hover:border-secondary-accent"
+            :class="idx % 2 === 0 ? 'aspect-4/3 sm:aspect-16/11' : 'aspect-4/5'"
+          >
+            <!-- Corner Anchor Handles -->
+            <span
+              class="corner-handle -top-1 -left-1"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="corner-handle -top-1 -right-1"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="corner-handle -bottom-1 -left-1"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="corner-handle -bottom-1 -right-1"
+              aria-hidden="true"
+            ></span>
+
+            <span
+              class="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-background/35 uppercase"
+            >
+              FIG. {{ formatIndex(idx) }}
+            </span>
+            <span
+              class="absolute bottom-3 right-3 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-background/20 bg-foreground/90 text-background/80 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+            >
+              Inspect ↗
+            </span>
+
+            <img
+              :src="item.src"
+              :alt="item.alt"
+              class="w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03]"
+              :class="{
+                'opacity-50': hoveredIndex !== null && hoveredIndex !== idx,
+              }"
+            />
+          </button>
+
+          <div
+            class="flex items-center justify-between text-xs font-mono text-background/60"
+          >
+            <span>{{ item.subtitle }}</span>
+            <span>{{ item.year }}</span>
+          </div>
+        </article>
+      </main>
+
+      <!-- Bottom Index Strip -->
+      <footer
+        class="w-full border-t border-background/15 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-background/50"
+      >
+        <span>
+          {{ String(artworks.length).padStart(2, "0") }} Works Exhibited
+        </span>
+        <div class="flex items-center gap-6">
+          <button
+            v-for="(item, idx) in artworks"
+            :key="idx"
+            type="button"
+            @click="openLightbox(idx)"
+            class="hover:text-background transition-colors cursor-pointer"
+          >
+            [{{ formatIndex(idx) }}] {{ item.title }}
+          </button>
+        </div>
+      </footer>
+    </div>
 
     <!-- Fullscreen Inspection Lightbox -->
     <Teleport to="body">
@@ -315,6 +326,13 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 </template>
 
 <style scoped>
+/* Membuat latar card penuh selebar monitor meski berada di dalam wrapper max-w-* */
+.card-illustrator-full-bleed {
+  width: 100vw;
+  flex-shrink: 0;
+  margin-left: calc(50% - 50vw);
+}
+
 .artwork-frame {
   background-image: radial-gradient(
     color-mix(in srgb, currentColor 14%, transparent) 1px,

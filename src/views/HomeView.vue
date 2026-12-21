@@ -5,6 +5,8 @@ import HomeChar from "@/components/HomeChar.vue";
 import Carousel from "@/components/Carousel.vue";
 import IconSosmed from "@/constants/sosialMedia";
 
+import TechStack from "@/components/TechStack.vue";
+
 const name = ["W", "I", "D", "Y"];
 const letterStyles = [
   "-rotate-6",
@@ -15,11 +17,11 @@ const letterStyles = [
 </script>
 
 <template>
-  <div class="w-full overflow-x-clip">
+  <div class="home-full-bleed overflow-x-clip">
     <section
       class="relative flex min-h-screen w-full flex-col justify-between px-4 pt-24 sm:px-6 md:pt-28 lg:px-8"
     >
-      <!-- Artboard Hero Utama -->
+      <!-- Artboard Hero Utama (lebar konten tetap max-w-6xl) -->
       <div class="relative z-10 mx-auto my-auto w-full max-w-6xl">
         <div
           class="home-3d relative rounded-3xl bg-foreground p-5 text-background sm:p-7 md:p-9 lg:p-11"
@@ -95,7 +97,7 @@ const letterStyles = [
 
               <!-- Deskripsi Singkat -->
               <p
-                class="mt-4 max-w-md font-poppins text-[12px] leading-relaxed text-background/80 font-bold"
+                class="mt-4 max-w-md font-poppins text-[12px] font-bold leading-relaxed text-background/80"
               >
                 Merangkai ilustrasi karakter dan membangun antarmuka web yang
                 rapi, responsif, dan berkarakter.
@@ -283,7 +285,7 @@ const letterStyles = [
     </section>
 
     <!-- ==================== SEKILAS KEAHLIAN ==================== -->
-    <section class="relative h-[120vh] w-full overflow-hidden">
+    <section class="relative h-[120vh] w-full">
       <!-- Overlay Card Keahlian (pointer-events-none agar HomeChar & Carousel tetap bisa berinteraksi) -->
       <section
         class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4"
@@ -433,9 +435,18 @@ const letterStyles = [
       <Carousel />
     </section>
   </div>
+
+  <TechStack />
 </template>
 
 <style scoped>
+/* Membuat wrapper Home penuh selebar monitor meski berada di dalam container max-w-* */
+.home-full-bleed {
+  width: 100vw;
+  flex-shrink: 0;
+  margin-left: calc(50% - 50vw);
+}
+
 /* Tipografi display 3D untuk "WIDY" */
 .widy-letter {
   color: var(--color-secondary-accent);

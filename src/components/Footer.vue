@@ -40,7 +40,7 @@ onUnmounted(() => {
 
 <template>
   <footer
-    class="relative z-10 w-full overflow-hidden bg-footer border-t-2 border-secondary text-foreground"
+    class="footer-full-bleed relative z-10 bg-footer border-t-2 border-secondary text-foreground"
   >
     <!-- Layer Watermark Dekoratif (Pen Tool & Code) -->
     <div
@@ -49,7 +49,7 @@ onUnmounted(() => {
     >
       <!-- Code </> (kiri bawah) -->
       <div
-        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] aspect-square rotate-12 absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 text-background transition-transform duration-500"
+        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-[340px] aspect-square rotate-12 absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 text-background transition-transform duration-500"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -69,7 +69,7 @@ onUnmounted(() => {
 
       <!-- Pen Tool (kanan bawah) -->
       <div
-        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] aspect-square absolute -bottom-6 -right-6 sm:-bottom-8 sm:-right-8 text-background transition-transform duration-500"
+        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-[340px] aspect-square absolute -bottom-6 -right-6 sm:-bottom-8 sm:-right-8 text-background transition-transform duration-500"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -93,7 +93,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Konten Utama -->
+    <!-- Konten Utama (lebar konten tetap max-w-7xl) -->
     <div
       class="relative z-10 mx-auto max-w-7xl px-5 pt-14 pb-8 md:px-8 md:pt-20"
     >
@@ -326,6 +326,13 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* Membuat latar footer penuh selebar monitor meski berada di dalam wrapper max-w-* */
+.footer-full-bleed {
+  width: 100vw;
+  flex-shrink: 0;
+  margin-left: calc(50% - 50vw);
+}
+
 /* Efek 3D keycap disesuaikan khusus untuk latar gelap bg-footer (#0e0e0f) */
 .footer-3d {
   --btn-depth: 4px;

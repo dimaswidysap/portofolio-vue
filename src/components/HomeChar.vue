@@ -13,9 +13,7 @@ const char = [
 </script>
 
 <template>
-  <section
-    class="absolute overflow-hidden h-full w-full inset-0 flex justify-center items-end"
-  >
+  <section class="absolute h-full w-full inset-0 flex justify-center items-end">
     <figure
       class="relative h-1/2 aspect-video flex justify-center items-center scale-150 lg:scale-200 translate-y-1/5 rotate-3"
     >
