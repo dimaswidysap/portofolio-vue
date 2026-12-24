@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import artOne from "@/assets/images/moonknight.webp";
-import artTwo from "@/assets/images/hellcatmobil.webp";
+const artOne = "https://ik.imagekit.io/cji82ds3u/illustrator/hellcatmobil.webp";
+const artTwo = "https://ik.imagekit.io/cji82ds3u/illustrator/moonknight.webp";
+const artThree = "https://ik.imagekit.io/cji82ds3u/illustrator/mark.webp";
+const artFour = "https://ik.imagekit.io/cji82ds3u/illustrator/zombie.png";
+const artFive = "https://ik.imagekit.io/cji82ds3u/illustrator/ibukeraton.webp";
+const artSix = "https://ik.imagekit.io/cji82ds3u/illustrator/garuda.png";
 
 interface Artwork {
   title: string;
@@ -14,36 +18,36 @@ interface Artwork {
 
 const artworks: Artwork[] = [
   {
-    title: "MOON KNIGHT",
-    subtitle: "Figure & Lighting Study",
+    title: "Mark VS Conquest",
+    subtitle: "Viltrumite",
     medium: "Digital Illustration",
     year: "2027",
-    src: artOne,
-    alt: "Ilustrasi Moon Knight",
+    src: artThree,
+    alt: "Ilustrasi Mark VS Conquest",
   },
   {
-    title: "HELLCAT",
-    subtitle: "Automotive Character Study",
+    title: "Zombie",
+    subtitle: "Skate",
     medium: "Digital Illustration",
     year: "2027",
-    src: artTwo,
-    alt: "Ilustrasi Hellcat",
+    src: artFour,
+    alt: "Ilustrasi Zombie",
   },
   {
-    title: "HELLCAT",
-    subtitle: "Automotive Character Study",
+    title: "Pecel",
+    subtitle: "Makanan Tradisional",
     medium: "Digital Illustration",
     year: "2027",
-    src: artTwo,
-    alt: "Ilustrasi Hellcat",
+    src: artFive,
+    alt: "Ilustrasi Pecel",
   },
   {
-    title: "HELLCAT",
-    subtitle: "Automotive Character Study",
+    title: "Pancasila",
+    subtitle: "Icon Negara Indoensia",
     medium: "Digital Illustration",
     year: "2027",
-    src: artTwo,
-    alt: "Ilustrasi Hellcat",
+    src: artSix,
+    alt: "Ilustrasi Pancasila",
   },
 ];
 

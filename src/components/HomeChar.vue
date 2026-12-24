@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import badan from "@/assets/images/badan.webp";
-import sayapKanan from "@/assets/images/sayapkanan.webp";
-import sayapKiri from "@/assets/images/sayapkiri.webp";
-import ekor from "@/assets/images/ekor.webp";
+const badan =
+  "https://ik.imagekit.io/cji82ds3u/garuda/badan.webp?updatedAt=1798095836703";
+const sayapKanan =
+  "https://ik.imagekit.io/cji82ds3u/garuda/sayapkanan.webp?updatedAt=1798095836575";
+const sayapKiri =
+  "https://ik.imagekit.io/cji82ds3u/garuda/sayapkiri.webp?updatedAt=1798095836805";
+const ekor =
+  "https://ik.imagekit.io/cji82ds3u/garuda/ekor.webp?updatedAt=1798095836563";
 
 const char = [
   { src: ekor, class: "anim-ekor" },

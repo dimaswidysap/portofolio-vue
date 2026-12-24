@@ -88,15 +88,6 @@ onBeforeUnmount(() => {
       class="mb-8 flex flex-col gap-4 border-b-2 border-secondary pb-4 md:flex-row md:items-end md:justify-between"
     >
       <div>
-        <p
-          class="mb-2 inline-flex items-center gap-2 font-montserrat text-[11px] font-bold uppercase tracking-[0.2em] text-primary"
-        >
-          <span
-            class="inline-block h-2 w-2 bg-secondary-accent"
-            aria-hidden="true"
-          ></span>
-          04 / Sertifikat
-        </p>
         <h2
           id="certificates-heading"
           class="font-lilita text-3xl tracking-wide text-foreground sm:text-4xl"

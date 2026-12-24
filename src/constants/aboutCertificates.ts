@@ -50,63 +50,40 @@ const createCertificatePlaceholder = (
 // Data dummy — ganti dengan daftar sertifikat aslimu.
 export const aboutCertificates: CertificateItem[] = [
   {
-    title: "Fundamental Front-End Web",
+    title: "Fundamental Java Script",
     issuer: "Dicoding Indonesia",
     year: "2026",
-    category: "Front-End",
-    credentialCode: "CERT-FE-2026-001",
-    credentialUrl: "https://example.com/sertifikat-frontend",
-    imageUrl: createCertificatePlaceholder(
-      "Fundamental Front-End Web",
-      "Dicoding Indonesia",
-      "2026",
-      "CERT-FE-2026-001",
-    ),
-    alt: "Sertifikat Fundamental Front-End Web",
+    category: "Bahasa Pemograman",
+    credentialCode: "4EXG19663DPRL",
+    credentialUrl:
+      "https://drive.google.com/file/d/1Bize35RNYlFoEY79wMA-spFRllOO0fsP/view?usp=drive_link",
+    imageUrl:
+      "https://ik.imagekit.io/cji82ds3u/sertifikat/Screenshot%202026-12-24%20160117.png",
+
+    alt: "Sertifikat Fundamental Java Script",
   },
   {
-    title: "Vue 3 & TypeScript Mastery",
-    issuer: "Platform Belajar Online",
+    title: "Dasar Pemograman Web",
+    issuer: "Dicoding Indonesia",
     year: "2026",
-    category: "Front-End",
-    credentialCode: "CERT-VUE-2026-014",
-    credentialUrl: "https://example.com/sertifikat-vue",
-    imageUrl: createCertificatePlaceholder(
-      "Vue 3 & TypeScript Mastery",
-      "Platform Belajar Online",
-      "2026",
-      "CERT-VUE-2026-014",
-    ),
-    alt: "Sertifikat Vue 3 dan TypeScript Mastery",
+    category: "Website",
+    credentialCode: "0LZ0YO22NX65",
+    credentialUrl:
+      "https://drive.google.com/file/d/1jvxtJl2O3dlb0ff6ncNygPQ70_XvJXTN/view?usp=drive_link",
+    imageUrl:
+      "https://ik.imagekit.io/cji82ds3u/sertifikat/Screenshot%202026-12-24%20160544.png",
+    alt: "Sertifikat Dasar Pemograman Web",
   },
   {
-    title: "Digital Vector Illustration",
-    issuer: "Akademi Desain Kreatif",
-    year: "2025",
-    category: "Ilustrasi",
-    credentialCode: "CERT-ILL-2025-008",
-    credentialUrl: "https://example.com/sertifikat-ilustrasi",
-    imageUrl: createCertificatePlaceholder(
-      "Digital Vector Illustration",
-      "Akademi Desain Kreatif",
-      "2025",
-      "CERT-ILL-2025-008",
-    ),
+    title: "Font-End Untuk Pemula",
+    issuer: "Dicoding Indonesia",
+    year: "2026",
+    category: "Website",
+    credentialCode: "07Z675E6JPOR",
+    credentialUrl:
+      "https://drive.google.com/file/d/1ZaziMXQLjsdL7ibXnmivudbf1kbEUB3t/view?usp=drive_link",
+    imageUrl:
+      "https://ik.imagekit.io/cji82ds3u/sertifikat/Screenshot%202026-12-24%20160622.png",
     alt: "Sertifikat Digital Vector Illustration",
-  },
-  {
-    title: "UI Design & Prototyping",
-    issuer: "Komunitas Desain UI",
-    year: "2025",
-    category: "Desain",
-    credentialCode: "CERT-UI-2025-021",
-    credentialUrl: "https://example.com/sertifikat-ui",
-    imageUrl: createCertificatePlaceholder(
-      "UI Design & Prototyping",
-      "Komunitas Desain UI",
-      "2025",
-      "CERT-UI-2025-021",
-    ),
-    alt: "Sertifikat UI Design dan Prototyping",
   },
 ];

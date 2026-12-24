@@ -10,6 +10,7 @@ import {
 import AboutGallery from "@/components/AboutGallery.vue";
 import AboutProfile from "@/components/AboutProfile.vue";
 import AboutEducation from "@/components/AboutEducation.vue";
+import AboutExperience from "@/components/AboutExperience.vue";
 import AboutCertificates from "@/components/AboutCertificates.vue";
 
 interface StackedSection {
@@ -43,15 +44,22 @@ const stackedSections: StackedSection[] = [
     component: markRaw(AboutEducation),
   },
   {
-    href: "#sertifikat",
-    label: "Sertifikat",
+    href: "#pengalaman",
+    label: "Pengalaman",
     surfaceClass: "bg-background",
     borderClass: "border-t-2 border-secondary-accent/80",
+    component: markRaw(AboutExperience),
+  },
+  {
+    href: "#sertifikat",
+    label: "Sertifikat",
+    surfaceClass: "bg-footer",
+    borderClass: "border-t-2 border-highlight/70",
     component: markRaw(AboutCertificates),
   },
 ];
 
-// Layer 0 = Masthead, Layer 1..4 = Galeri, Profil, Pendidikan, Sertifikat
+// Layer 0 = Masthead, Layer 1..5 = Galeri, Profil, Pendidikan, Pengalaman, Sertifikat
 const TOTAL_LAYERS = stackedSections.length + 1;
 
 const stickyTops = ref<number[]>(Array(TOTAL_LAYERS).fill(0));
@@ -323,8 +331,9 @@ onBeforeUnmount(() => {
             <p
               class="max-w-xl font-poppins text-sm leading-relaxed text-primary"
             >
-              Dokumentasi singkat, profil kreatif, perjalanan pendidikan, serta
-              kumpulan sertifikat yang pernah saya peroleh.
+              Dokumentasi singkat, profil kreatif, perjalanan pendidikan,
+              pengalaman kerja, serta kumpulan sertifikat yang pernah saya
+              peroleh.
             </p>
           </div>
 
@@ -356,7 +365,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Layer 1..4: Sticky Stacking Cards -->
+    <!-- Layer 1..5: Sticky Stacking Cards -->
     <template v-for="(section, index) in stackedSections" :key="index">
       <!-- Sentinel normal-flow untuk target scroll tombol navigasi -->
       <div

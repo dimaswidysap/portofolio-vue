@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Uncomment baris di bawah jika foto profil 1:1 sudah siap dipasang
-// import fotoProfil from "@/assets/images/foto-home.webp";
+const fotoProfil =
+  "https://ik.imagekit.io/cji82ds3u/personal%20images/foto-home.webp";
 import HomeChar from "@/components/HomeChar.vue";
 import Carousel from "@/components/Carousel.vue";
 import IconSosmed from "@/constants/sosialMedia";
@@ -173,13 +174,12 @@ const letterStyles = [
                     Hapus blok placeholder di bawah ini lalu uncomment tag <img>
                     dan baris import `fotoProfil` di <script setup>.
                   -->
-                  <!--
+
                   <img
                     :src="fotoProfil"
                     alt="Foto Profil Widy Saputra"
                     class="h-full w-full object-cover object-center"
                   />
-                  -->
 
                   <!-- Placeholder sementara agar slot 1:1 terlihat jelas -->
                   <div

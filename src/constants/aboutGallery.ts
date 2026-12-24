@@ -49,12 +49,7 @@ export const aboutGalleryPhotos: GalleryPhoto[] = [
     caption: "Sesi eksplorasi sketsa karakter sebelum masuk tahap vector.",
     location: "Studio Rumah",
     year: "2026",
-    src: createPhotoPlaceholder(
-      "FOTO 01 — WORKSPACE",
-      "GANTI DENGAN FOTO ASLI",
-      "#60a5fa",
-      "#222831",
-    ),
+    src: "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
     alt: "Suasana meja kerja dan sketsa ilustrasi",
   },
   {
@@ -62,12 +57,7 @@ export const aboutGalleryPhotos: GalleryPhoto[] = [
     caption: "Dokumentasi di sela waktu mengerjakan proyek web dan ilustrasi.",
     location: "Outdoor",
     year: "2026",
-    src: createPhotoPlaceholder(
-      "FOTO 02 — PORTRAIT",
-      "GANTI DENGAN FOTO ASLI",
-      "#60a5fa",
-      "#181c23",
-    ),
+    src: "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
     alt: "Foto potret Widy Saputra",
   },
   {
@@ -75,12 +65,7 @@ export const aboutGalleryPhotos: GalleryPhoto[] = [
     caption: "Detail pengerjaan garis dan pencahayaan pada ilustrasi digital.",
     location: "Studio Rumah",
     year: "2025",
-    src: createPhotoPlaceholder(
-      "FOTO 03 — PROCESS",
-      "GANTI DENGAN FOTO ASLI",
-      "#60a5fa",
-      "#181c23",
-    ),
+    src: "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
     alt: "Proses menggambar ilustrasi digital",
   },
   {
@@ -88,12 +73,7 @@ export const aboutGalleryPhotos: GalleryPhoto[] = [
     caption: "Diskusi ringan seputar pengembangan antarmuka dan visual design.",
     location: "Meetup Lokal",
     year: "2026",
-    src: createPhotoPlaceholder(
-      "FOTO 04 — COMMUNITY",
-      "GANTI DENGAN FOTO ASLI",
-      "#60a5fa",
-      "#222831",
-    ),
+    src: "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
     alt: "Dokumentasi kegiatan diskusi komunitas kreatif",
   },
 ];

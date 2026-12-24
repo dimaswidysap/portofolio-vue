@@ -1,16 +1,9 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from "vue";
 import { NAV_LINKS } from "@/constants/navLinks";
+import SosmedData from "@/constants/sosialMedia";
 
 const EMAIL = "dimaswidysaputra41@mail.com";
-
-// Isi href dengan URL akun asli kamu
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: "#" },
-  { label: "GitHub", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Behance", href: "#" },
-];
 
 const isCopied = ref(false);
 let copyTimer: ReturnType<typeof setTimeout> | null = null;
@@ -49,7 +42,7 @@ onUnmounted(() => {
     >
       <!-- Code </> (kiri bawah) -->
       <div
-        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-[340px] aspect-square rotate-12 absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 text-background transition-transform duration-500"
+        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-85 aspect-square rotate-12 absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 text-background transition-transform duration-500"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -69,7 +62,7 @@ onUnmounted(() => {
 
       <!-- Pen Tool (kanan bawah) -->
       <div
-        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-[340px] aspect-square absolute -bottom-6 -right-6 sm:-bottom-8 sm:-right-8 text-background transition-transform duration-500"
+        class="w-[52%] sm:w-[38%] md:w-[30%] lg:w-[22%] max-w-85 aspect-square absolute -bottom-6 -right-6 sm:-bottom-8 sm:-right-8 text-background transition-transform duration-500"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -259,8 +252,8 @@ onUnmounted(() => {
           </h3>
           <div class="flex flex-wrap gap-2.5">
             <a
-              v-for="social in SOCIAL_LINKS"
-              :key="social.label"
+              v-for="social in SosmedData"
+              :key="social.href"
               :href="social.href"
               :target="social.href.startsWith('http') ? '_blank' : undefined"
               :rel="
@@ -270,7 +263,7 @@ onUnmounted(() => {
               "
               class="footer-3d footer-3d-dark footer-3d-sm footer-3d-interactive inline-flex h-10 items-center gap-1.5 rounded-lg bg-secondary px-3.5 font-montserrat text-xs font-extrabold text-foreground hover:text-secondary-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
             >
-              {{ social.label }}
+              {{ social.title }}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"

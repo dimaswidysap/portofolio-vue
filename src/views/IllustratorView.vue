@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import charFirst from "@/assets/images/hellcatmobil.webp";
-import charSecond from "@/assets/images/moonknight.webp";
+const charFirst =
+  "https://ik.imagekit.io/cji82ds3u/illustrator/hellcatmobil.webp";
+const charSecond =
+  "https://ik.imagekit.io/cji82ds3u/illustrator/moonknight.webp";
 import CardIllustrator from "@/components/CardIllustrator.vue";
 
 const bgText = "PORTOFOLIO 2027";

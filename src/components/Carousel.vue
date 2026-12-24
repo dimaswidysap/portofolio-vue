@@ -3,7 +3,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 
 // Kumpulan foto percobaan dari Unsplash
 const landscapePhotos = [
-  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+  "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
   "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
   "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
 ];

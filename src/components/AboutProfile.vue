@@ -13,15 +13,6 @@ import { aboutProfile } from "@/constants/aboutProfile";
       class="mb-8 flex flex-col gap-3 border-b-2 border-secondary pb-4 sm:flex-row sm:items-end sm:justify-between"
     >
       <div>
-        <p
-          class="mb-2 inline-flex items-center gap-2 font-montserrat text-[11px] font-bold uppercase tracking-[0.2em] text-primary"
-        >
-          <span
-            class="inline-block h-2 w-2 bg-secondary-accent"
-            aria-hidden="true"
-          ></span>
-          02 / Profil
-        </p>
         <h2
           id="profile-heading"
           class="font-lilita text-3xl tracking-wide text-foreground sm:text-4xl"
