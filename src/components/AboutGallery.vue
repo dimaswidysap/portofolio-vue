@@ -76,14 +76,9 @@ onBeforeUnmount(() => {
           id="gallery-heading"
           class="font-lilita text-3xl tracking-wide text-foreground sm:text-4xl"
         >
-          Potongan Keseharian &amp; Proses
+          Keseharian &amp; Proses
         </h2>
       </div>
-
-      <p class="font-montserrat text-xs font-semibold text-primary">
-        {{ formatOrder(aboutGalleryPhotos.length - 1) }} Dokumentasi • Klik foto
-        untuk perbesar
-      </p>
     </div>
 
     <!-- Asymmetric Editorial Contact Sheet -->

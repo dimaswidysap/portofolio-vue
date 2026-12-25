@@ -23,10 +23,6 @@ const formatOrder = (index: number): string =>
           Pengalaman Kerja
         </h2>
       </div>
-
-      <p class="font-montserrat text-xs font-semibold text-primary">
-        {{ formatOrder(aboutExperience.length - 1) }} Pengalaman &amp; Proyek
-      </p>
     </div>
 
     <!-- Artboard Dossier Pengalaman Kerja -->

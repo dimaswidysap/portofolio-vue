@@ -23,10 +23,6 @@ const formatOrder = (index: number): string =>
           Riwayat Pendidikan
         </h2>
       </div>
-
-      <p class="font-montserrat text-xs font-semibold text-primary">
-        {{ formatOrder(aboutEducation.length - 1) }} Jenjang &amp; Jalur Belajar
-      </p>
     </div>
 
     <!-- Vertical Vector Timeline -->

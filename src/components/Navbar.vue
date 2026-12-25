@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import { NAV_LINKS } from "@/constants/navLinks";
+import identity from "@/constants/informasiUmum";
 
 const isMenuOpen = ref(false);
 const navMenuRef = ref<HTMLElement | null>(null);
@@ -58,7 +59,7 @@ onUnmounted(() => {
         @click="closeMenu"
         class="nav-3d nav-3d-accent nav-3d-brand nav-3d-interactive pointer-events-auto inline-flex h-8 lg:h-11 items-center rounded-lg bg-secondary-accent px-3.5 font-lilita text-base lg:text-lg tracking-wide text-foreground [text-shadow:0_1.5px_0_rgba(24,28,35,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent xl:justify-self-start"
       >
-        Widy
+        {{ identity.firstName }}
       </RouterLink>
 
       <!-- Navigasi Mobile & Desktop -->
@@ -100,11 +101,11 @@ onUnmounted(() => {
           href="mailto:dimaswidysaputra41@mail.com"
           class="nav-3d nav-3d-email nav-3d-interactive hidden md:inline-flex h-8 lg:h-11 items-center rounded-lg lg:rounded-xl bg-background lg:bg-foreground px-3.5 font-montserrat text-xs xl:text-sm font-extrabold tracking-tight text-secondary-accent lg:text-[#2f74cc] whitespace-nowrap lg:hover:bg-secondary-accent lg:hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
         >
-          dimaswidysaputra41@mail.com
+          {{ identity.email }}
         </a>
 
         <a
-          href="mailto:dimaswidysaputra41@mail.com?subject=Book%20a%20Call"
+          href="mailto:saputrawidy08@mail.com?subject=Book%20a%20Call"
           class="nav-3d nav-3d-accent nav-3d-sm nav-3d-interactive inline-flex md:hidden h-8 items-center rounded-lg bg-secondary-accent px-3 font-montserrat text-xs font-extrabold text-foreground [text-shadow:0_1px_0_rgba(24,28,35,0.45)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
         >
           Book a Call

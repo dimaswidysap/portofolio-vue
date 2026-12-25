@@ -99,14 +99,6 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
         class="w-full border-b border-background/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div class="flex flex-col gap-2">
-          <div
-            class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-background/60"
-          >
-            <span>Selected Works</span>
-            <span class="w-8 h-px bg-background/25" aria-hidden="true"></span>
-            <span>Plate 01 — {{ formatIndex(artworks.length - 1) }}</span>
-          </div>
-
           <div class="flex items-baseline gap-4 flex-wrap">
             <h1
               class="font-lilita text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-tight uppercase"

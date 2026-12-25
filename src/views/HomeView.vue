@@ -5,10 +5,13 @@ const fotoProfil =
 import HomeChar from "@/components/HomeChar.vue";
 import Carousel from "@/components/Carousel.vue";
 import IconSosmed from "@/constants/sosialMedia";
+import identity from "@/constants/informasiUmum";
 
 import TechStack from "@/components/TechStack.vue";
 
-const name = ["W", "I", "D", "Y"];
+const name = identity.firstName.toLocaleUpperCase();
+
+// const name = ["W", "I", "D", "Y"];
 const letterStyles = [
   "-rotate-6",
   "-translate-y-2 scale-110 rotate-2",
@@ -50,33 +53,6 @@ const letterStyles = [
           >
             <!-- Kolom Kiri: Identitas, Tagline & CTA -->
             <div class="flex flex-col items-start lg:col-span-7">
-              <!-- Label Peran -->
-              <div class="mb-5 flex flex-wrap items-center gap-2.5">
-                <span
-                  class="inline-flex items-center gap-2 rounded-lg border-2 border-background bg-background px-3 py-1 font-montserrat text-[11px] font-bold uppercase tracking-[0.16em] text-foreground"
-                >
-                  <span
-                    aria-hidden="true"
-                    class="inline-block h-2 w-2 bg-secondary-accent"
-                  ></span>
-                  Illustrator &amp; Front-End
-                </span>
-
-                <span
-                  class="relative inline-flex rotate-2 items-center border-2 border-secondary-accent px-2.5 py-0.5 font-lilita text-sm tracking-wide text-background"
-                >
-                  2027
-                  <span
-                    aria-hidden="true"
-                    class="absolute left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 bg-background"
-                  ></span>
-                  <span
-                    aria-hidden="true"
-                    class="absolute bottom-0 right-0 h-1.5 w-1.5 translate-x-1/2 translate-y-1/2 bg-background"
-                  ></span>
-                </span>
-              </div>
-
               <!-- Tipografi Nama -->
               <h1 class="select-none font-lilita leading-none">
                 <span class="flex flex-nowrap items-end gap-0.5 sm:gap-1.5">
@@ -92,7 +68,7 @@ const letterStyles = [
                 <span
                   class="mt-2 block font-montserrat text-xl font-black tracking-[0.28em] text-background sm:text-2xl md:text-3xl"
                 >
-                  SAPUTRA
+                  {{ identity.lastName.toLocaleUpperCase() }}
                 </span>
               </h1>
 

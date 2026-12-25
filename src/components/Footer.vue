@@ -2,8 +2,9 @@
 import { ref, onUnmounted } from "vue";
 import { NAV_LINKS } from "@/constants/navLinks";
 import SosmedData from "@/constants/sosialMedia";
+import identity from "@/constants/informasiUmum";
 
-const EMAIL = "dimaswidysaputra41@mail.com";
+const EMAIL = identity.email;
 
 const isCopied = ref(false);
 let copyTimer: ReturnType<typeof setTimeout> | null = null;
@@ -95,16 +96,6 @@ onUnmounted(() => {
         class="flex flex-col gap-8 pb-12 border-b border-secondary lg:flex-row lg:items-end lg:justify-between md:pb-14"
       >
         <div class="max-w-2xl">
-          <p
-            class="mb-4 inline-flex items-center gap-2 font-montserrat text-xs font-bold uppercase tracking-[0.2em] text-primary"
-          >
-            <span
-              class="inline-block h-2 w-2 bg-secondary-accent"
-              aria-hidden="true"
-            ></span>
-            Illustrator &amp; Developer
-          </p>
-
           <h2
             class="font-lilita text-4xl leading-[1.1] tracking-wide text-foreground sm:text-5xl md:text-6xl"
           >
@@ -213,10 +204,11 @@ onUnmounted(() => {
             to="/"
             class="footer-3d footer-3d-accent footer-3d-interactive inline-flex h-11 items-center rounded-xl bg-secondary-accent px-4 font-lilita text-xl tracking-wide text-foreground [text-shadow:0_1.5px_0_rgba(24,28,35,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent"
           >
-            Widy
+            {{ identity.firstName }}
           </RouterLink>
           <p class="max-w-sm font-poppins text-sm leading-relaxed text-primary">
-            Ruang karya ilustrasi dan pengembangan web oleh Widy Saputra.
+            Ruang karya ilustrasi dan pengembangan web oleh
+            {{ identity.firstName }} {{ identity.lastName }}.
           </p>
         </div>
 
@@ -288,7 +280,7 @@ onUnmounted(() => {
         class="flex flex-col-reverse items-center justify-between gap-4 border-t border-secondary pt-6 sm:flex-row"
       >
         <p class="font-poppins text-xs sm:text-sm text-primary">
-          © 2027 Widy Saputra
+          © 2027 {{ identity.firstName }} {{ identity.lastName }}
         </p>
 
         <button

@@ -291,16 +291,6 @@ onBeforeUnmount(() => {
           class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-24 sm:px-6 md:pb-16 md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-8"
         >
           <div class="flex flex-col items-start gap-3">
-            <p
-              class="inline-flex items-center gap-2 font-montserrat text-xs font-bold uppercase tracking-[0.2em] text-primary"
-            >
-              <span
-                class="inline-block h-2 w-2 bg-secondary-accent"
-                aria-hidden="true"
-              ></span>
-              Arsip Personal • 2027
-            </p>
-
             <h1
               class="font-lilita text-4xl leading-[1.08] tracking-wide text-foreground sm:text-5xl md:text-6xl"
             >
