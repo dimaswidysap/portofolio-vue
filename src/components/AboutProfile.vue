@@ -17,19 +17,9 @@ import { aboutProfile } from "@/constants/aboutProfile";
           id="profile-heading"
           class="font-lilita text-3xl tracking-wide text-foreground sm:text-4xl"
         >
-          Tentang Diri Saya
+          My Details
         </h2>
       </div>
-
-      <span
-        class="inline-flex w-fit items-center gap-2 rounded-lg border border-highlight bg-secondary px-3 py-1 font-montserrat text-[11px] font-bold uppercase tracking-[0.14em] text-foreground"
-      >
-        <span
-          class="inline-block h-2 w-2 rounded-full bg-secondary-accent"
-          aria-hidden="true"
-        ></span>
-        {{ aboutProfile.status }}
-      </span>
     </div>
 
     <!-- Artboard Profil (bg-foreground mengikuti gaya Hero HomeView) -->

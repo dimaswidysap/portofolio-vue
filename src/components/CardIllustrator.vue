@@ -88,7 +88,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
 
 <template>
   <section
-    class="card-illustrator-full-bleed relative z-10 min-h-screen bg-foreground text-background rounded-t-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.12)] flex flex-col selection:bg-secondary selection:text-foreground"
+    class="card-illustrator-full-bleed relative z-10 min-h-screen bg-foreground text-background rounded-t-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.12)] flex flex-col selection:bg-secondary selection:text-foreground overflow-x-hidden"
   >
     <!-- Wrapper Konten (lebar tetap terkunci max-w-7xl) -->
     <div
@@ -148,6 +148,9 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
         <article
           v-for="(item, idx) in artworks"
           :key="idx"
+          :data-aos="idx % 2 === 0 ? 'fade-up-right' : 'fade-up-left'"
+          :data-aos-delay="idx % 2 === 0 ? 0 : 150"
+          data-aos-duration="800"
           class="flex flex-col gap-4 group"
           :class="idx % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-16'"
           @mouseenter="hoveredIndex = idx"

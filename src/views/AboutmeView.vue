@@ -288,7 +288,7 @@ onBeforeUnmount(() => {
         :style="getPanelStyle(0)"
       >
         <header
-          class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-24 sm:px-6 md:pb-16 md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-8"
+          class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-24 sm:px-6 md:pb-32 md:pt-36 lg:flex-row lg:items-end lg:justify-between lg:px-8"
         >
           <div class="flex flex-col items-start gap-3">
             <h1
@@ -317,14 +317,6 @@ onBeforeUnmount(() => {
                 ></span>
               </span>
             </h1>
-
-            <p
-              class="max-w-xl font-poppins text-sm leading-relaxed text-primary"
-            >
-              Dokumentasi singkat, profil kreatif, perjalanan pendidikan,
-              pengalaman kerja, serta kumpulan sertifikat yang pernah saya
-              peroleh.
-            </p>
           </div>
 
           <!-- Navigasi Lompat Antar Layer -->

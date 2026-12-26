@@ -6,15 +6,32 @@ import {
 } from "@/constants/aboutGallery";
 
 const lightboxIndex = ref<number | null>(null);
+// Menyimpan rasio asli (naturalWidth / naturalHeight) per index gambar
+const imageRatios = ref<Record<number, number>>({});
 let previousOverflow = "";
-
-const formatOrder = (index: number): string =>
-  String(index + 1).padStart(2, "0");
 
 const activePhoto = computed<GalleryPhoto | null>(() => {
   if (lightboxIndex.value === null) return null;
   return aboutGalleryPhotos[lightboxIndex.value] ?? null;
 });
+
+// Dipanggil otomatis saat gambar selesai dimuat
+const onImageLoad = (index: number, event: Event): void => {
+  const img = event.target as HTMLImageElement;
+  if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+    const rawRatio = img.naturalWidth / img.naturalHeight;
+    // Opsional: batasi agar gambar super lebar/tinggi tidak merusak layout
+    imageRatios.value[index] = Number(rawRatio.toFixed(3));
+  }
+};
+
+// Ambil rasio asli jika sudah termuat, fallback ke 0.8 (4/5)
+const getCardStyle = (index: number) => {
+  const ratio = imageRatios.value[index] ?? 0.8;
+  return {
+    "--hover-ratio": String(ratio),
+  };
+};
 
 const openLightbox = (index: number): void => {
   previousOverflow = document.body.style.overflow;
@@ -46,9 +63,6 @@ const handleKeydown = (event: KeyboardEvent): void => {
   if (event.key === "ArrowLeft") prevPhoto();
 };
 
-const isWideSlot = (index: number): boolean =>
-  index % 4 === 0 || index % 4 === 3;
-
 onMounted(() => {
   window.addEventListener("keydown", handleKeydown);
 });
@@ -76,83 +90,35 @@ onBeforeUnmount(() => {
           id="gallery-heading"
           class="font-lilita text-3xl tracking-wide text-foreground sm:text-4xl"
         >
-          Keseharian &amp; Proses
+          My moments
         </h2>
       </div>
     </div>
 
-    <!-- Asymmetric Editorial Contact Sheet -->
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-      <figure
+    <!-- Horizontal Gallery Strip -->
+    <div
+      class="gallery-strip flex w-full items-stretch gap-4 overflow-x-auto pb-2 sm:overflow-visible sm:pb-0"
+    >
+      <button
         v-for="(photo, index) in aboutGalleryPhotos"
         :key="index"
-        class="group relative flex flex-col overflow-hidden rounded-2xl border-2 border-highlight/50 bg-secondary transition-colors duration-200 hover:border-secondary-accent"
-        :class="isWideSlot(index) ? 'lg:col-span-7' : 'lg:col-span-5'"
+        type="button"
+        class="gallery-card group relative cursor-zoom-in overflow-hidden rounded-2xl border-2 border-highlight/50 bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-accent"
+        :style="getCardStyle(index)"
+        :aria-label="`Perbesar foto ${photo.alt}`"
+        @click="openLightbox(index)"
       >
-        <!-- Handle sudut saat hover -->
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute left-0 top-0 z-10 h-2.5 w-2.5 bg-secondary-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        ></span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute right-0 top-0 z-10 h-2.5 w-2.5 bg-secondary-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        ></span>
-
-        <button
-          type="button"
-          class="relative w-full flex-1 cursor-zoom-in overflow-hidden bg-background text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary-accent"
-          :class="
-            isWideSlot(index)
-              ? 'aspect-[16/10]'
-              : 'aspect-[4/3] lg:aspect-auto lg:min-h-[260px]'
-          "
-          :aria-label="`Perbesar foto ${photo.title}`"
-          @click="openLightbox(index)"
-        >
-          <img
-            :src="photo.src"
-            :alt="photo.alt"
-            class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-
-          <span
-            class="absolute left-3 top-3 rounded-md border border-highlight/60 bg-background/90 px-2 py-0.5 font-montserrat text-[10px] font-bold uppercase tracking-[0.16em] text-secondary-accent"
-          >
-            FIG. {{ formatOrder(index) }}
-          </span>
-
-          <span
-            class="absolute bottom-3 right-3 rounded-md border border-secondary-accent bg-background/95 px-2.5 py-1 font-montserrat text-[10px] font-bold uppercase tracking-[0.14em] text-foreground opacity-0 translate-y-1 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
-          >
-            Lihat ↗
-          </span>
-        </button>
-
-        <figcaption
-          class="flex items-start justify-between gap-4 border-t-2 border-background bg-secondary px-4 py-3.5"
-        >
-          <div class="min-w-0">
-            <h3
-              class="truncate font-montserrat text-sm font-bold text-foreground"
-            >
-              {{ photo.title }}
-            </h3>
-            <p class="mt-0.5 font-poppins text-xs leading-relaxed text-primary">
-              {{ photo.caption }}
-            </p>
-          </div>
-          <span
-            class="shrink-0 rounded-md bg-background px-2 py-1 font-montserrat text-[10px] font-bold tracking-wider text-secondary-accent"
-          >
-            {{ photo.year }}
-          </span>
-        </figcaption>
-      </figure>
+        <img
+          :src="photo.src"
+          :alt="photo.alt"
+          class="gallery-img h-full w-full object-cover"
+          loading="lazy"
+          @load="onImageLoad(index, $event)"
+        />
+      </button>
     </div>
 
-    <!-- Modal Lightbox (pt-24 sm:pt-28 agar tidak tertutup navbar) -->
+    <!-- Modal Lightbox -->
     <Teleport to="body">
       <Transition name="about-fade">
         <div
@@ -160,30 +126,13 @@ onBeforeUnmount(() => {
           class="fixed inset-0 z-50 flex flex-col bg-footer/95 px-5 pb-5 pt-24 text-foreground sm:px-8 sm:pb-8 sm:pt-28"
           role="dialog"
           aria-modal="true"
-          :aria-label="`Preview foto ${activePhoto.title}`"
+          :aria-label="`Preview foto ${activePhoto.alt}`"
           @click.self="closeLightbox"
         >
           <!-- Bar Atas -->
           <div
-            class="flex items-center justify-between gap-4 border-b border-secondary pb-4"
+            class="flex items-center justify-end border-b border-secondary pb-4"
           >
-            <div class="flex min-w-0 items-baseline gap-3">
-              <span
-                class="shrink-0 font-montserrat text-xs font-bold tracking-widest text-secondary-accent"
-              >
-                {{ formatOrder(lightboxIndex) }} /
-                {{ formatOrder(aboutGalleryPhotos.length - 1) }}
-              </span>
-              <span class="truncate font-lilita text-xl tracking-wide">
-                {{ activePhoto.title }}
-              </span>
-              <span
-                class="hidden truncate font-poppins text-xs text-primary sm:inline"
-              >
-                — {{ activePhoto.location }} ({{ activePhoto.year }})
-              </span>
-            </div>
-
             <button
               type="button"
               class="shrink-0 cursor-pointer rounded-lg border border-highlight bg-secondary px-3 py-1.5 font-montserrat text-[11px] font-bold uppercase tracking-widest text-foreground transition-colors hover:border-secondary-accent hover:text-secondary-accent"
@@ -217,12 +166,6 @@ onBeforeUnmount(() => {
               ← Prev
             </button>
 
-            <p
-              class="hidden text-center font-poppins text-xs text-primary sm:block"
-            >
-              {{ activePhoto.caption }}
-            </p>
-
             <button
               type="button"
               class="cursor-pointer rounded-lg border border-highlight bg-secondary px-3.5 py-1.5 font-montserrat text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-secondary-accent hover:text-secondary-accent"
@@ -238,9 +181,58 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.gallery-card {
+  --card-h: 280px;
+  height: var(--card-h);
+  min-width: 90px;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  transition:
+    flex-grow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 350ms ease;
+  will-change: flex-grow, flex-basis;
+}
+
+/* Lebar hover otomatis mengikuti rasio asli gambar (--hover-ratio) */
+.gallery-card:hover {
+  flex-basis: calc(var(--card-h) * var(--hover-ratio, 0.8));
+  flex-grow: 0;
+  border-color: var(--color-secondary, currentColor);
+}
+
+.gallery-img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.03);
+}
+
+@media (min-width: 640px) {
+  .gallery-card {
+    --card-h: 360px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-card {
+    --card-h: 420px;
+  }
+}
+
+.gallery-strip {
+  scrollbar-width: none;
+}
+.gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
 .about-fade-enter-active,
 .about-fade-leave-active {
-  transition: opacity 180ms ease;
+  transition: opacity 200ms ease;
 }
 
 .about-fade-enter-from,

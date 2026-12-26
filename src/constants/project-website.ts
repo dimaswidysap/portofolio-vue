@@ -118,16 +118,11 @@ function createMockScreenshot(opts: MockupOptions): string {
 
 export const projects: Project[] = [
   {
-    title: "Website Rekomendasi Smartphone",
-    description:
-      "Platform digital untuk menghasilkan Rekomendasi smartphone berdasarkan data dari calon pengguna",
-    technologies: ["HTML", "CSS", "Java Script"],
-    screenshots: [
-      "https://ik.imagekit.io/cji82ds3u/front-end/display1.png",
-      "https://ik.imagekit.io/cji82ds3u/front-end/display3.png",
-      "https://ik.imagekit.io/cji82ds3u/front-end/display2.png",
-    ],
-    demoUrl: "https://example.com/arsip-tropis",
-    repoUrl: "https://github.com/username/arsip-tropis",
+    title: "Coming Soon",
+    description: "This page will be available soon.",
+    technologies: [],
+    screenshots: [],
+    demoUrl: "",
+    repoUrl: "",
   },
 ];
