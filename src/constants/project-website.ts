@@ -125,4 +125,12 @@ export const projects: Project[] = [
     demoUrl: "",
     repoUrl: "",
   },
+  {
+    title: "Coming Soon",
+    description: "This page will be available soon.",
+    technologies: [],
+    screenshots: [],
+    demoUrl: "",
+    repoUrl: "",
+  },
 ];

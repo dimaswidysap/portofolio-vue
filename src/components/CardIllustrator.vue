@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-const artOne = "https://ik.imagekit.io/cji82ds3u/illustrator/hellcatmobil.webp";
-const artTwo = "https://ik.imagekit.io/cji82ds3u/illustrator/moonknight.webp";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import RollingDoor from "./RollingDoor.vue";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const artThree = "https://ik.imagekit.io/cji82ds3u/illustrator/mark.webp";
 const artFour = "https://ik.imagekit.io/cji82ds3u/illustrator/zombie.png";
 const artFive = "https://ik.imagekit.io/cji82ds3u/illustrator/ibukeraton.webp";
@@ -54,6 +58,11 @@ const artworks: Artwork[] = [
 const hoveredIndex = ref<number | null>(null);
 const lightboxIndex = ref<number | null>(null);
 
+// Melacak status buka/tutup rolling door untuk setiap card
+const openedDoors = ref<boolean[]>(artworks.map(() => false));
+const cardRefs = ref<HTMLElement[]>([]);
+let scrollTriggers: ScrollTrigger[] = [];
+
 const formatIndex = (idx: number) => String(idx + 1).padStart(2, "0");
 
 const openLightbox = (idx: number) => {
@@ -82,8 +91,33 @@ const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === "ArrowLeft") prevArtwork();
 };
 
-onMounted(() => window.addEventListener("keydown", handleKeydown));
-onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
+onMounted(() => {
+  window.addEventListener("keydown", handleKeydown);
+
+  // Picu animasi rolling door saat masing-masing card masuk ke frame/viewport
+  cardRefs.value.forEach((el, idx) => {
+    if (!el) return;
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      start: "top 80%", // Mulai terbuka saat bagian atas card mencapai 80% tinggi layar
+      // [DIHAPUS] once: true
+      onEnter: () => {
+        openedDoors.value[idx] = true;
+      },
+      // [TAMBAHAN] Reset (tutup kembali) rolling door saat halaman di-scroll kembali ke atas
+      onLeaveBack: () => {
+        openedDoors.value[idx] = false;
+      },
+    });
+    scrollTriggers.push(trigger);
+  });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", handleKeydown);
+  scrollTriggers.forEach((st) => st.kill());
+  scrollTriggers = [];
+});
 </script>
 
 <template>
@@ -148,6 +182,11 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
         <article
           v-for="(item, idx) in artworks"
           :key="idx"
+          :ref="
+            (el) => {
+              if (el) cardRefs[idx] = el as HTMLElement;
+            }
+          "
           :data-aos="idx % 2 === 0 ? 'fade-up-right' : 'fade-up-left'"
           :data-aos-delay="idx % 2 === 0 ? 0 : 150"
           data-aos-duration="800"
@@ -176,46 +215,58 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeydown));
             type="button"
             @click="openLightbox(idx)"
             :aria-label="`Perbesar ilustrasi ${item.title}`"
-            class="artwork-frame relative w-full bg-background/4 border border-background/15 p-4 sm:p-8 flex items-center justify-center overflow-hidden cursor-zoom-in text-left transition-colors duration-300 group-hover:border-secondary-accent"
+            class="artwork-frame relative w-full bg-background/4 border border-background/15 overflow-hidden cursor-zoom-in text-left transition-colors duration-300 group-hover:border-secondary-accent"
             :class="idx % 2 === 0 ? 'aspect-4/3 sm:aspect-16/11' : 'aspect-4/5'"
           >
-            <!-- Corner Anchor Handles -->
-            <span
-              class="corner-handle -top-1 -left-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="corner-handle -top-1 -right-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="corner-handle -bottom-1 -left-1"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="corner-handle -bottom-1 -right-1"
-              aria-hidden="true"
-            ></span>
-
-            <span
-              class="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-background/35 uppercase"
+            <!-- Rolling Door Membungkus Seluruh Isi Frame -->
+            <RollingDoor
+              v-model="openedDoors[idx]"
+              :open-height="0"
+              :duration="1.1"
+              :delay="idx % 2 === 0 ? 0.1 : 0.25"
             >
-              FIG. {{ formatIndex(idx) }}
-            </span>
-            <span
-              class="absolute bottom-3 right-3 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-background/20 bg-foreground/90 text-background/80 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
-            >
-              Inspect ↗
-            </span>
+              <div
+                class="relative w-full h-full p-4 sm:p-8 flex items-center justify-center"
+              >
+                <!-- Corner Anchor Handles -->
+                <span
+                  class="corner-handle -top-1 -left-1"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="corner-handle -top-1 -right-1"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="corner-handle -bottom-1 -left-1"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="corner-handle -bottom-1 -right-1"
+                  aria-hidden="true"
+                ></span>
 
-            <img
-              :src="item.src"
-              :alt="item.alt"
-              class="w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03]"
-              :class="{
-                'opacity-50': hoveredIndex !== null && hoveredIndex !== idx,
-              }"
-            />
+                <span
+                  class="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-background/35 uppercase"
+                >
+                  FIG. {{ formatIndex(idx) }}
+                </span>
+                <span
+                  class="absolute bottom-3 right-3 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-background/20 bg-foreground/90 text-background/80 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+                >
+                  Inspect ↗
+                </span>
+
+                <img
+                  :src="item.src"
+                  :alt="item.alt"
+                  class="w-full h-full object-contain transition-all duration-500 ease-out group-hover:scale-[1.03]"
+                  :class="{
+                    'opacity-50': hoveredIndex !== null && hoveredIndex !== idx,
+                  }"
+                />
+              </div>
+            </RollingDoor>
           </button>
 
           <div

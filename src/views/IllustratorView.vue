@@ -6,6 +6,8 @@ const charSecond =
   "https://ik.imagekit.io/cji82ds3u/illustrator/moonknight.webp";
 import CardIllustrator from "@/components/CardIllustrator.vue";
 
+const bgDamage = "https://ik.imagekit.io/cji82ds3u/illustrator/bg-fight.webp";
+
 const bgText = "PORTOFOLIO 2027";
 const bgTextStyle =
   "text-7xl px-8 font-lilita font-black text-foreground tracking-tight";
@@ -68,54 +70,9 @@ onUnmounted(() => {
       ref="heroRef"
       class="sticky top-0 z-0 h-[110vh] w-full lg:h-auto overflow-hidden"
     >
-      <section
-        class="absolute md:hidden h-full w-full inset-0 pointer-events-none flex flex-col mt-32 will-change-transform"
-        :style="marqueeParallaxStyle"
-      >
-        <!-- Marquee 1 (Bergerak ke Kiri) -->
-        <div class="w-full overflow-hidden flex items-center">
-          <div class="marquee-track flex whitespace-nowrap">
-            <!-- Set Teks 1 -->
-            <div class="flex items-center shrink-0">
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-            </div>
-            <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
-            <div class="flex items-center shrink-0" aria-hidden="true">
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Marquee 2 (Bergerak ke Kanan / Berlawanan Arah) -->
-        <div class="w-full overflow-hidden flex items-center mt-2">
-          <div class="marquee-track-reverse flex whitespace-nowrap">
-            <!-- Set Teks 1 -->
-            <div class="flex items-center shrink-0">
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-            </div>
-            <!-- Set Teks 2 (Duplikat untuk efek looping tanpa putus) -->
-            <div class="flex items-center shrink-0" aria-hidden="true">
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-              <p :class="bgTextStyle">{{ bgText }}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Wrapper konten karakter (lebar & rasio tetap terkunci max-w-7xl) -->
       <div
-        class="relative mx-auto h-full w-full max-w-7xl lg:aspect-16/10 lg:h-auto"
+        class="z-10 relative mx-auto h-full w-full max-w-7xl lg:aspect-16/10 lg:h-auto"
       >
         <!-- karakter pertama -->
         <section
@@ -160,9 +117,6 @@ onUnmounted(() => {
           <figure
             class="w-full lg:h-full lg:w-max aspect-square relative flex justify-center lg:justify-start lg:items-center"
           >
-            <span
-              class="inline-flex w-[70%] md:w-1/2 md:translate-y-1/5 aspect-square lg:translate-x-1/5 bg-background blur-2xl rounded-4xl rotate-45 absolute"
-            ></span>
             <img
               :src="charSecond"
               alt="charSecond"
@@ -171,6 +125,14 @@ onUnmounted(() => {
           </figure>
         </section>
       </div>
+      <!--  -->
+      <section
+        class="absolute inset-0 h-full w-full flex justify-center items-center"
+      >
+        <figure class="h-full aspect-video shrink">
+          <img :src="bgDamage" alt="background" />
+        </figure>
+      </section>
 
       <!-- Overlay gelap halus penuh selebar monitor saat mulai tertutup card -->
       <div

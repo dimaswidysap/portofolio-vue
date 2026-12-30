@@ -1,262 +1,117 @@
 <script setup lang="ts">
-// Uncomment baris di bawah jika foto profil 1:1 sudah siap dipasang
-const fotoProfil =
-  "https://ik.imagekit.io/cji82ds3u/personal%20images/foto-home.webp";
+import { onMounted, onUnmounted, ref } from "vue";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HomeChar from "@/components/HomeChar.vue";
 import Carousel from "@/components/Carousel.vue";
-import IconSosmed from "@/constants/sosialMedia";
-import identity from "@/constants/informasiUmum";
-
 import TechStack from "@/components/TechStack.vue";
 
-const name = identity.firstName.toLocaleUpperCase();
+gsap.registerPlugin(ScrollTrigger);
+const bgFire = "https://ik.imagekit.io/cji82ds3u/illustrator/bgapiv2.webp";
 
-// const name = ["W", "I", "D", "Y"];
 const letterStyles = [
   "-rotate-6",
   "-translate-y-2 scale-110 rotate-2",
   "rotate-6 scale-105",
   "-rotate-3 translate-y-1",
 ];
+
+const widyLetters = ["W", "I", "D", "Y"];
+const widyLetterRefs = ref<HTMLElement[]>([]);
+let gsapCtx: gsap.Context | null = null;
+
+const fireSectionRef = ref<HTMLElement | null>(null);
+const fireBgRef = ref<HTMLElement | null>(null);
+
+onMounted(() => {
+  if (fireSectionRef.value) {
+    gsapCtx = gsap.context(() => {
+      if (fireBgRef.value) {
+        gsap.fromTo(
+          fireBgRef.value,
+          { yPercent: -50 },
+          {
+            yPercent: -30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: fireSectionRef.value,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
+
+      if (widyLetterRefs.value.length) {
+        widyLetterRefs.value.forEach((el) => {
+          if (!el) return;
+          gsap.to(el, {
+            x: () => gsap.utils.random(-260, 260),
+            y: () => gsap.utils.random(-220, 220),
+            rotation: () => gsap.utils.random(-120, 120),
+            scale: () => gsap.utils.random(0.6, 1.45),
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: fireSectionRef.value,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+        });
+      }
+    }, fireSectionRef.value);
+  }
+});
+
+onUnmounted(() => {
+  gsapCtx?.revert();
+});
 </script>
 
 <template>
   <div class="home-full-bleed overflow-x-clip">
-    <section
-      class="relative flex min-h-screen w-full flex-col justify-between px-4 pt-24 sm:px-6 md:pt-28 lg:px-8"
-    >
-      <!-- Artboard Hero Utama (lebar konten tetap max-w-6xl) -->
-      <div class="relative z-10 mx-auto my-auto w-full max-w-6xl">
-        <div
-          class="home-3d relative rounded-3xl bg-foreground p-5 text-background sm:p-7 md:p-9 lg:p-11"
-        >
-          <!-- Aksen sudut artboard -->
-          <span
-            aria-hidden="true"
-            class="absolute left-0 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 border-2 border-background bg-secondary-accent"
-          ></span>
-          <span
-            aria-hidden="true"
-            class="absolute right-0 top-0 h-3 w-3 translate-x-1/2 -translate-y-1/2 border-2 border-background bg-secondary-accent"
-          ></span>
-          <span
-            aria-hidden="true"
-            class="absolute bottom-0 left-0 h-3 w-3 -translate-x-1/2 translate-y-1/2 border-2 border-background bg-secondary-accent"
-          ></span>
-          <span
-            aria-hidden="true"
-            class="absolute bottom-0 right-0 h-3 w-3 translate-x-1/2 translate-y-1/2 border-2 border-background bg-secondary-accent"
-          ></span>
-
-          <div
-            class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10"
-          >
-            <!-- Kolom Kiri: Identitas, Tagline & CTA -->
-            <div class="flex flex-col items-start lg:col-span-7">
-              <!-- Tipografi Nama -->
-              <h1 class="select-none font-lilita leading-none">
-                <span class="flex flex-nowrap items-end gap-0.5 sm:gap-1.5">
-                  <span
-                    v-for="(char, index) in name"
-                    :key="char"
-                    class="widy-letter inline-block cursor-default text-[clamp(3.6rem,16vw,5.75rem)] lg:text-[clamp(4.5rem,7vw,6.75rem)]"
-                    :class="letterStyles[index]"
-                  >
-                    {{ char }}
-                  </span>
-                </span>
-                <span
-                  class="mt-2 block font-montserrat text-xl font-black tracking-[0.28em] text-background sm:text-2xl md:text-3xl"
-                >
-                  {{ identity.lastName.toLocaleUpperCase() }}
-                </span>
-              </h1>
-
-              <!-- Deskripsi Singkat -->
-              <p
-                class="mt-4 max-w-md font-poppins text-[12px] font-bold leading-relaxed text-background/80"
-              >
-                Merangkai ilustrasi karakter dan membangun antarmuka web yang
-                rapi, responsif, dan berkarakter.
-              </p>
-
-              <!-- Tombol Aksi 3D -->
-              <div class="mt-7 flex flex-wrap items-center gap-3">
-                <RouterLink
-                  to="/illustrator"
-                  class="home-3d home-3d-accent home-3d-sm home-3d-interactive inline-flex h-11 items-center gap-2 rounded-xl bg-secondary-accent px-5 font-montserrat text-xs font-extrabold tracking-wide text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent sm:text-sm"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-4 w-4 shrink-0"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"
-                    />
-                    <path
-                      d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"
-                    />
-                    <path d="m2.3 2.3 7.286 7.286" />
-                    <circle cx="11" cy="11" r="2" />
-                  </svg>
-                  Lihat Ilustrasi
-                </RouterLink>
-
-                <RouterLink
-                  to="/Frontend"
-                  class="home-3d home-3d-dark home-3d-sm home-3d-interactive inline-flex h-11 items-center gap-2 rounded-xl bg-background px-5 font-montserrat text-xs font-extrabold tracking-wide text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary-accent sm:text-sm"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-4 w-4 shrink-0 text-secondary-accent"
-                    aria-hidden="true"
-                  >
-                    <polyline points="8 6 2 12 8 18" />
-                    <line x1="14" y1="4" x2="10" y2="20" />
-                    <polyline points="16 18 22 12 16 6" />
-                  </svg>
-                  Proyek Web
-                </RouterLink>
-              </div>
-            </div>
-
-            <!-- Kolom Kanan: Slot Foto 1:1 + Bar Sosial Media -->
-            <div
-              class="flex w-full flex-col items-center gap-4 lg:col-span-5 lg:items-end"
-            >
-              <!-- Frame Foto Rasio 1:1 -->
-              <figure
-                class="relative aspect-square w-full max-w-[320px] sm:max-w-90 lg:max-w-97.5"
-              >
-                <!-- Container Foto 1:1 -->
-                <div
-                  class="home-3d-photo relative h-full w-full overflow-hidden rounded-2xl border-2 border-background bg-secondary"
-                >
-                  <!--
-                    === SLOT FOTO PROFIL (1:1) ===
-                    Hapus blok placeholder di bawah ini lalu uncomment tag <img>
-                    dan baris import `fotoProfil` di <script setup>.
-                  -->
-
-                  <img
-                    :src="fotoProfil"
-                    alt="Foto Profil Widy Saputra"
-                    class="h-full w-full object-cover object-center"
-                  />
-
-                  <!-- Placeholder sementara agar slot 1:1 terlihat jelas -->
-                  <div
-                    class="relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center"
-                  >
-                    <!-- Garis bantu sudut (artboard guide) -->
-                    <span
-                      aria-hidden="true"
-                      class="absolute inset-4 rounded-xl border-2 border-dashed border-highlight"
-                    ></span>
-
-                    <div
-                      class="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-highlight bg-background text-secondary-accent"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="h-7 w-7"
-                        aria-hidden="true"
-                      >
-                        <rect
-                          width="18"
-                          height="18"
-                          x="3"
-                          y="3"
-                          rx="2"
-                          ry="2"
-                        />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                      </svg>
-                    </div>
-
-                    <div class="relative z-10 space-y-1">
-                      <p
-                        class="font-montserrat text-sm font-extrabold text-foreground"
-                      >
-                        Foto Profil
-                      </p>
-                      <p
-                        class="inline-flex rounded-md bg-background px-2.5 py-0.5 font-montserrat text-[11px] font-bold tracking-widest text-secondary-accent"
-                      >
-                        RASIO 1 : 1
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Handle sudut frame foto -->
-                <span
-                  aria-hidden="true"
-                  class="absolute left-0 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border-2 border-background bg-foreground"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute right-0 top-0 h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 border-2 border-background bg-foreground"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute bottom-0 left-0 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 border-2 border-background bg-foreground"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute bottom-0 right-0 h-2.5 w-2.5 translate-x-1/2 translate-y-1/2 border-2 border-background bg-foreground"
-                ></span>
-              </figure>
-
-              <!-- Dock Sosial Media (terpisah di bawah agar tidak menutupi foto) -->
-              <div
-                class="home-3d home-3d-accent home-3d-sm flex w-full max-w-[320px] items-center justify-center gap-2.5 rounded-2xl bg-secondary-accent px-3 py-2.5 sm:max-w-90 lg:max-w-97.5"
-              >
-                <a
-                  v-for="(item, index) in IconSosmed"
-                  :key="index"
-                  :href="item.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="`Tautan media sosial ${index + 1}`"
-                  class="home-3d home-3d-sm home-3d-interactive inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-background hover:bg-background hover:text-secondary-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background [&>svg]:block [&>svg]:h-5 [&>svg]:w-5"
-                  v-html="item.iconSvg"
-                ></a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section ref="fireSectionRef" class="relative h-screen w-full">
+      <div
+        ref="fireBgRef"
+        class="pointer-events-none -translate-y-1/2 absolute inset-x-0 top-0 h-[200vh] w-full will-change-transform"
+      >
+        <!-- [DIUBAH] object-cover object-center agar di smartphone tetap penuh di tengah & tidak gepeng -->
+        <img
+          :src="bgFire"
+          alt="fire-background"
+          class="h-full w-full object-cover object-center lg:object-fill translate-y-[5%] lg:translate-y-0"
+        />
       </div>
 
-      <!-- Garis penghubung vertikal ke section Keahlian -->
+      <!-- [TAMBAHAN] Teks besar WIDY di tengah hero section -->
       <div
-        aria-hidden="true"
-        class="relative z-0 mx-auto mt-6 flex flex-col items-center md:mt-8"
+        class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4"
+        aria-label="WIDY"
       >
-        <span
-          class="h-2.5 w-2.5 border-2 border-background bg-secondary-accent"
-        ></span>
-        <span class="h-10 w-0.5 bg-foreground md:h-14"></span>
+        <h1
+          class="flex items-center justify-center gap-2 font-montserrat text-[clamp(5.5rem,20vw,16rem)] font-black leading-none tracking-tight sm:gap-4"
+        >
+          <span
+            v-for="(letter, index) in widyLetters"
+            :key="index"
+            :ref="
+              (el) => {
+                if (el) widyLetterRefs[index] = el as HTMLElement;
+              }
+            "
+            :class="[
+              'widy-letter font-lilita pointer-events-auto inline-block select-none will-change-transform',
+              letterStyles[index],
+            ]"
+          >
+            {{ letter }}
+          </span>
+        </h1>
       </div>
     </section>
 
@@ -266,20 +121,9 @@ const letterStyles = [
       <section
         class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4"
       >
-        <span
-          aria-hidden="true"
-          class="absolute left-1/2 top-0 h-1/2 w-0.5 -translate-x-1/2 bg-foreground"
-        ></span>
-
         <div
           class="home-3d pointer-events-auto relative z-10 flex w-full max-w-xs flex-col gap-3 rounded-3xl bg-foreground p-4 text-background sm:max-w-sm sm:p-5"
         >
-          <!-- Titik temu garis penghubung -->
-          <span
-            aria-hidden="true"
-            class="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border-2 border-background bg-secondary-accent"
-          ></span>
-
           <!-- Illustrator -->
           <RouterLink
             to="/illustrator"
@@ -423,19 +267,36 @@ const letterStyles = [
   margin-left: calc(50% - 50vw);
 }
 
-/* Tipografi display 3D untuk "WIDY" */
 .widy-letter {
   color: var(--color-secondary-accent);
-  -webkit-text-stroke: 2.5px var(--color-background);
+  -webkit-text-stroke: 2.5px var(--color-foreground);
   paint-order: stroke fill;
-  text-shadow: 3px 4px 0 var(--color-background);
+  text-shadow:
+    1px 1px 0 var(--color-foreground),
+    2px 2px 0 var(--color-foreground),
+    3px 3px 0 var(--color-foreground),
+    4px 4px 0 var(--color-foreground),
+    5px 5px 0 var(--color-foreground),
+    6px 6px 0 var(--color-foreground),
+    8px 12px 18px rgba(0, 0, 0, 0.45);
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (min-width: 768px) {
   .widy-letter {
-    -webkit-text-stroke: 3px var(--color-background);
-    text-shadow: 4px 5px 0 var(--color-background);
+    -webkit-text-stroke: 3.5px var(--color-foreground);
+    text-shadow:
+      1px 1px 0 var(--color-foreground),
+      2px 2px 0 var(--color-foreground),
+      3px 3px 0 var(--color-foreground),
+      4px 4px 0 var(--color-foreground),
+      5px 5px 0 var(--color-foreground),
+      6px 6px 0 var(--color-foreground),
+      7px 7px 0 var(--color-foreground),
+      8px 8px 0 var(--color-foreground),
+      9px 9px 0 var(--color-foreground),
+      10px 10px 0 var(--color-foreground),
+      12px 18px 24px rgba(0, 0, 0, 0.575);
   }
 }
 

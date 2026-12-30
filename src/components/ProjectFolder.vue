@@ -151,6 +151,24 @@ onBeforeUnmount(() => {
         aria-controls="folder-active-panel"
         @click="selectProject(index)"
       >
+        <!-- [TAMBAHAN] Bentuk SVG tab folder melengkung halus -->
+        <svg
+          class="tab-bg"
+          viewBox="0 0 120 42"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            class="tab-bg-shape"
+            d="M 0,42 L 10,12 Q 14,2 25,2 L 95,2 Q 106,2 110,12 L 120,42 Z"
+          />
+          <path
+            class="tab-bg-stroke"
+            d="M 0,42 L 10,12 Q 14,2 25,2 L 95,2 Q 106,2 110,12 L 120,42"
+            fill="none"
+          />
+        </svg>
+
         <span class="tab-number">{{ formatOrder(index) }}</span>
       </button>
     </div>
@@ -350,7 +368,7 @@ onBeforeUnmount(() => {
 .folder-tabs {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 0;
   padding: 8px 20px 0;
   margin-bottom: -1px;
   position: relative;
@@ -366,27 +384,54 @@ onBeforeUnmount(() => {
 .folder-tab {
   position: relative;
   flex: 0 0 auto;
-  min-width: 74px;
-  padding: 10px 22px 11px;
-  border: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  border-radius: 10px 10px 0 0;
-  background-color: var(--paper-inactive);
+  min-width: 96px;
+  height: 38px;
+  padding: 0 28px;
+  margin-right: -12px;
+  border: none;
+  background: transparent;
   color: var(--ink-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  z-index: 1;
   transition:
-    background-color 0.16s ease,
     color 0.16s ease,
-    padding-top 0.16s ease;
+    height 0.16s ease;
+}
+
+.tab-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tab-bg-shape {
+  fill: var(--paper-inactive);
+  transition: fill 0.16s ease;
+}
+
+.tab-bg-stroke {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 
 .folder-tab:hover:not(.is-active) {
-  background-color: var(--paper-tint);
   color: var(--ink);
+  z-index: 2;
+}
+
+.folder-tab:hover:not(.is-active) .tab-bg-shape {
+  fill: var(--paper-tint);
 }
 
 .folder-tab:focus-visible {
@@ -395,18 +440,25 @@ onBeforeUnmount(() => {
 }
 
 .folder-tab.is-active {
-  padding-top: 15px;
-  padding-bottom: 13px;
-  background-color: var(--paper);
+  height: 44px;
   color: var(--ink);
-  border-bottom-color: var(--paper);
-  box-shadow: inset 0 3px 0 var(--accent);
-  z-index: 3;
+  z-index: 4;
+}
+
+.folder-tab.is-active .tab-bg-shape {
+  fill: var(--paper);
+}
+
+.folder-tab.is-active .tab-bg-stroke {
+  stroke: var(--line);
 }
 
 .tab-number {
+  position: relative;
+  z-index: 1;
   display: inline-block;
   line-height: 1;
+  padding-top: 2px;
 }
 
 /* ---------- Folder Jacket & Body ---------- */
@@ -789,8 +841,13 @@ onBeforeUnmount(() => {
   }
 
   .folder-tab {
-    min-width: 60px;
-    padding: 9px 16px 10px;
+    min-width: 78px;
+    height: 36px;
+    padding: 0 22px;
+  }
+
+  .folder-tab.is-active {
+    height: 42px;
   }
 
   .folder-body {
