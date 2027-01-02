@@ -9,7 +9,7 @@ export const aboutGalleryPhotos: GalleryPhoto[] = [
     alt: "Suasana meja kerja dan sketsa ilustrasi",
   },
   {
-    src: "https://ik.imagekit.io/cji82ds3u/about%20me/bersama.jpeg",
+    src: "https://ik.imagekit.io/cji82ds3u/about%20me/IMG_5422.jpeg",
     alt: "Foto potret Widy Saputra",
   },
   {

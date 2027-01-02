@@ -58,7 +58,8 @@ onMounted(() => {
               trigger: fireSectionRef.value,
               start: "top top",
               end: "bottom top",
-              scrub: true,
+              // [DIUBAH] Dari scrub: true menjadi scrub: 2 agar pergerakan teks WIDY lebih lambat & halus saat di-scroll
+              scrub: 2,
               invalidateOnRefresh: true,
             },
           });
@@ -80,7 +81,6 @@ onUnmounted(() => {
         ref="fireBgRef"
         class="pointer-events-none -translate-y-1/2 absolute inset-x-0 top-0 h-[200vh] w-full will-change-transform"
       >
-        <!-- [DIUBAH] object-cover object-center agar di smartphone tetap penuh di tengah & tidak gepeng -->
         <img
           :src="bgFire"
           alt="fire-background"
@@ -88,13 +88,12 @@ onUnmounted(() => {
         />
       </div>
 
-      <!-- [TAMBAHAN] Teks besar WIDY di tengah hero section -->
       <div
-        class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4"
+        class="pointer-events-none md:mt-32 absolute inset-0 z-10 flex items-center justify-center px-4"
         aria-label="WIDY"
       >
         <h1
-          class="flex items-center justify-center gap-2 font-montserrat text-[clamp(5.5rem,20vw,16rem)] font-black leading-none tracking-tight sm:gap-4"
+          class="flex items-center justify-center gap-2 font-montserrat text-[7pc] md:text-[15pc] lg:text-[17pc] font-black leading-none tracking-tight sm:gap-4"
         >
           <span
             v-for="(letter, index) in widyLetters"
@@ -115,7 +114,6 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- ==================== SEKILAS KEAHLIAN ==================== -->
     <section class="relative h-[120vh] w-full">
       <!-- Overlay Card Keahlian (pointer-events-none agar HomeChar & Carousel tetap bisa berinteraksi) -->
       <section

@@ -116,11 +116,6 @@ import { aboutProfile } from "@/constants/aboutProfile";
               :key="index"
               class="rounded-2xl border-2 border-background/15 bg-background/[0.04] p-4"
             >
-              <p
-                class="font-montserrat text-[10px] font-bold uppercase tracking-[0.18em] text-highlight"
-              >
-                0{{ index + 1 }} • Fokus
-              </p>
               <h4
                 class="mt-1 font-montserrat text-sm font-extrabold text-background"
               >
@@ -136,11 +131,6 @@ import { aboutProfile } from "@/constants/aboutProfile";
 
           <!-- Perangkat & Teknologi Utama -->
           <div>
-            <p
-              class="mb-2.5 font-montserrat text-[10px] font-bold uppercase tracking-[0.18em] text-highlight"
-            >
-              Alat &amp; Teknologi Utama
-            </p>
             <ul
               class="flex flex-wrap gap-2"
               aria-label="Daftar alat dan teknologi"

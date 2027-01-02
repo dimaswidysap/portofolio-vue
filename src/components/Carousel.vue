@@ -14,6 +14,9 @@ const portraitPhotos = [
   "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
 ];
 
+const bgGlass =
+  "bg-white/20 backdrop-blur-md border border-white/30 p-3 shadow-lg";
+
 const currentLandscape = ref(0);
 const currentPortrait = ref(0);
 let timer: ReturnType<typeof setInterval> | null = null;
@@ -32,12 +35,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section
-    class="absolute h-full w-full inset-0 overflow-hidden p-10 flex gap-10 lg:justify-center"
-  >
-    <!-- Container 1: Landscape (16:9) -->
-    <div
-      class="h-1/2 aspect-video rounded-4xl bg-white/20 backdrop-blur-md border border-white/30 p-3 shadow-lg"
+  <section class="absolute h-full w-full inset-0 p-5">
+    <!-- aspect ratio video -->
+    <figure
+      :class="bgGlass"
+      class="w-full scale-150 aspect-video rounded-4xl translate-y-16 rotate-2 md:scale-100 md:translate-y-32 lg:w-[55%] lg:translate-y-0"
     >
       <div
         class="relative h-full w-full bg-background rounded-3xl overflow-hidden"
@@ -51,11 +53,11 @@ onUnmounted(() => {
           :class="currentLandscape === index ? 'opacity-100' : 'opacity-0'"
         />
       </div>
-    </div>
-
-    <!-- Container 2: Portrait (9:16) -->
-    <div
-      class="hidden md:flex h-[60%] translate-y-16 aspect-9/16 scale-125 rounded-4xl bg-white/20 backdrop-blur-md border border-white/30 p-3 shadow-lg"
+    </figure>
+    <!-- aspect ratio potrait -->
+    <figure
+      :class="bgGlass"
+      class="w-[60%] aspect-9/16 absolute rounded-4xl mr-5 translate-y-20 -rotate-2 bottom-full right-0 md:w-[40%] md:translate-y-56 md:mr-20 lg:w-[25%] lg:top-0 lg:-translate-y-1/9"
     >
       <div
         class="relative h-full w-full bg-background rounded-3xl overflow-hidden"
@@ -69,6 +71,6 @@ onUnmounted(() => {
           :class="currentPortrait === index ? 'opacity-100' : 'opacity-0'"
         />
       </div>
-    </div>
+    </figure>
   </section>
 </template>

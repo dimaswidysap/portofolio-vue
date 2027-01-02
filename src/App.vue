@@ -2,6 +2,8 @@
 import { nextTick, onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import Lenis from "lenis";
+// [TAMBAHAN] Import komponen transisi lingkaran
+import PageTransition from "@/components/PageTransition.vue";
 
 const route = useRoute();
 
@@ -44,6 +46,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- [TAMBAHAN] Overlay transisi halaman lingkaran -->
+  <PageTransition />
+
   <main class="bg-background overflow-clip">
     <RouterView />
   </main>
