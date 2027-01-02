@@ -16,12 +16,120 @@ const activeProject = computed<Project | undefined>(() => {
   return projects[activeIndex.value];
 });
 
+// [DIUBAH] Menghilangkan padding angka "0" di depan nomor folder
 const formatOrder = (index: number): string => {
-  return String(index + 1).padStart(2, "0");
+  return String(index + 1);
 };
+
+/* ---------- State & Interaksi Tumpukan Gambar (Deck) ---------- */
+const activeShotIndex = ref<number>(0);
+const isDeckDragging = ref<boolean>(false);
+const deckDragX = ref<number>(0);
+
+let deckStartX = 0;
+let activePointerId: number | null = null;
+const SWIPE_THRESHOLD = 60;
+
+const totalActiveShots = computed<number>(() => {
+  return activeProject.value?.screenshots.length ?? 0;
+});
 
 const selectProject = (index: number): void => {
   activeIndex.value = index;
+  activeShotIndex.value = 0;
+  deckDragX.value = 0;
+  isDeckDragging.value = false;
+};
+
+const nextShot = (): void => {
+  if (totalActiveShots.value <= 1) return;
+  activeShotIndex.value = (activeShotIndex.value + 1) % totalActiveShots.value;
+};
+
+const prevShot = (): void => {
+  if (totalActiveShots.value <= 1) return;
+  activeShotIndex.value =
+    (activeShotIndex.value - 1 + totalActiveShots.value) %
+    totalActiveShots.value;
+};
+
+const selectShot = (index: number): void => {
+  activeShotIndex.value = index;
+};
+
+const handleDeckPointerDown = (event: PointerEvent): void => {
+  if (totalActiveShots.value <= 1) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  activePointerId = event.pointerId;
+  deckStartX = event.clientX;
+  deckDragX.value = 0;
+  isDeckDragging.value = true;
+
+  const target = event.currentTarget as HTMLElement | null;
+  target?.setPointerCapture?.(event.pointerId);
+};
+
+const handleDeckPointerMove = (event: PointerEvent): void => {
+  if (!isDeckDragging.value || event.pointerId !== activePointerId) return;
+  deckDragX.value = event.clientX - deckStartX;
+};
+
+const finishDeckDrag = (event: PointerEvent): void => {
+  if (!isDeckDragging.value || event.pointerId !== activePointerId) return;
+
+  const movedX = deckDragX.value;
+  isDeckDragging.value = false;
+  deckDragX.value = 0;
+  activePointerId = null;
+
+  if (movedX <= -SWIPE_THRESHOLD) {
+    nextShot();
+  } else if (movedX >= SWIPE_THRESHOLD) {
+    prevShot();
+  }
+};
+
+const getCardOffset = (index: number): number => {
+  const total = totalActiveShots.value;
+  if (total === 0) return 0;
+  return (index - activeShotIndex.value + total) % total;
+};
+
+const getDeckCardStyle = (index: number) => {
+  const offset = getCardOffset(index);
+
+  if (offset === 0) {
+    const rotate = deckDragX.value * 0.04;
+    return {
+      zIndex: 30,
+      opacity: 1,
+      transform: `translate3d(${deckDragX.value}px, 0px, 0) rotate(${rotate}deg) scale(1)`,
+    };
+  }
+
+  if (offset === 1) {
+    return {
+      zIndex: 20,
+      opacity: 0.92,
+      transform: "translate3d(14px, 12px, 0) rotate(2.5deg) scale(0.96)",
+    };
+  }
+
+  if (offset === 2) {
+    return {
+      zIndex: 10,
+      opacity: 0.78,
+      transform: "translate3d(26px, 22px, 0) rotate(5deg) scale(0.92)",
+    };
+  }
+
+  return {
+    zIndex: 0,
+    opacity: 0,
+    pointerEvents: "none" as const,
+    transform: "translate3d(34px, 28px, 0) rotate(6deg) scale(0.88)",
+  };
 };
 
 /* ---------- Desktop-Only Preview & Mouse Panning ---------- */
@@ -136,48 +244,58 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="folder-shell" aria-label="Arsip Portofolio Project">
-    <!-- Deretan Tab Label (Hanya Angka Urutan) -->
-    <div class="folder-tabs" role="tablist" aria-label="Daftar nomor project">
+  <section
+    class="mx-auto box-border w-full max-w-6xl px-3 pt-4 pb-8 font-sans text-background md:px-4 md:pt-6 md:pb-10"
+    aria-label="Arsip Portofolio Project"
+  >
+    <div
+      class="relative z-20 -mb-px flex items-end gap-0 overflow-x-auto px-3 pt-1.5 md:px-5 md:pt-2"
+      role="tablist"
+      aria-label="Daftar nomor project"
+    >
       <button
         v-for="(project, index) in projects"
         :key="index"
         type="button"
         role="tab"
-        class="folder-tab"
-        :class="{ 'is-active': activeIndex === index }"
+        class="group relative -mr-3 inline-flex min-w-20 flex-none cursor-pointer items-center justify-center border-0 bg-transparent px-5 font-lilita text-sm font-normal tracking-wider transition-all duration-150 ease-in-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary-accent md:min-w-24 md:px-7 md:text-base"
+        :class="
+          activeIndex === index
+            ? 'z-30 h-10 text-background md:h-11'
+            : 'z-10 h-9 text-highlight hover:z-20 hover:text-background md:h-10'
+        "
         :aria-selected="activeIndex === index"
         :aria-label="`Project ${formatOrder(index)}: ${project.title}`"
         aria-controls="folder-active-panel"
         @click="selectProject(index)"
       >
-        <!-- [TAMBAHAN] Bentuk SVG tab folder melengkung halus -->
         <svg
-          class="tab-bg"
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full"
           viewBox="0 0 120 42"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
-            class="tab-bg-shape"
+            class="transition-colors duration-150 ease-in-out"
+            :class="
+              activeIndex === index
+                ? 'fill-foreground'
+                : 'fill-primary group-hover:fill-foreground/85'
+            "
             d="M 0,42 L 10,12 Q 14,2 25,2 L 95,2 Q 106,2 110,12 L 120,42 Z"
-          />
-          <path
-            class="tab-bg-stroke"
-            d="M 0,42 L 10,12 Q 14,2 25,2 L 95,2 Q 106,2 110,12 L 120,42"
-            fill="none"
           />
         </svg>
 
-        <span class="tab-number">{{ formatOrder(index) }}</span>
+        <span class="relative z-10 inline-block pt-0.5 leading-none">
+          {{ formatOrder(index) }}
+        </span>
       </button>
     </div>
 
-    <!-- Badan Folder Fisik -->
-    <div class="folder-jacket">
+    <div class="relative rounded-xl shadow-2xl shadow-footer/30">
       <div
         id="folder-active-panel"
-        class="folder-body"
+        class="relative z-10 min-h-110 rounded-xl bg-foreground px-4 py-5 md:p-7"
         role="tabpanel"
         :aria-label="
           activeProject
@@ -185,27 +303,58 @@ onBeforeUnmount(() => {
             : 'Tidak ada project'
         "
       >
-        <Transition name="sheet-swap" mode="out-in">
-          <article v-if="activeProject" :key="activeIndex" class="folder-sheet">
-            <!-- Header Folder: Metadata, Judul & Tautan -->
-            <header class="sheet-header">
-              <div class="header-main">
-                <p class="sheet-meta">
-                  FILE {{ formatOrder(activeIndex) }} /
-                  {{ formatOrder(projects.length - 1) }}
-                </p>
-                <h2 class="sheet-title">{{ activeProject.title }}</h2>
-                <p class="sheet-description">
+        <Transition
+          mode="out-in"
+          enter-active-class="transition-all duration-150 ease-in-out"
+          leave-active-class="transition-all duration-150 ease-in-out"
+          enter-from-class="translate-y-1.5 opacity-0"
+          leave-to-class="-translate-y-1 opacity-0"
+        >
+          <article
+            v-if="activeProject"
+            :key="activeIndex"
+            class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+          >
+            <div class="flex flex-col gap-6 lg:col-span-5">
+              <header class="flex flex-col gap-3 pb-1">
+                <h2
+                  class="m-0 font-lilita text-[4pc] leading-tight font-normal tracking-wide text-background md:text-[5pc]"
+                >
+                  {{ activeProject.title }}
+                </h2>
+                <p
+                  class="m-0 text-sm leading-relaxed text-highlight md:text-base"
+                >
                   {{ activeProject.description }}
                 </p>
+              </header>
+
+              <div class="flex flex-col gap-3">
+                <h3
+                  class="m-0 font-lilita text-sm font-normal tracking-wider text-highlight uppercase"
+                >
+                  Teknologi
+                </h3>
+                <ul
+                  class="m-0 flex list-none flex-wrap gap-2 p-0"
+                  aria-label="Teknologi yang digunakan"
+                >
+                  <li
+                    v-for="(tech, techIndex) in activeProject.technologies"
+                    :key="techIndex"
+                    class="rounded bg-primary/25 px-3 py-1 font-sans text-xs font-medium text-secondary"
+                  >
+                    {{ tech }}
+                  </li>
+                </ul>
               </div>
 
-              <div class="sheet-actions">
+              <div class="flex flex-wrap gap-2.5 pt-1">
                 <a
                   :href="activeProject.demoUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="action-btn action-btn--primary"
+                  class="inline-flex flex-auto items-center justify-center gap-2 rounded-md border border-background bg-background px-4 py-2.5 font-lilita text-sm font-normal tracking-wider whitespace-nowrap text-foreground uppercase no-underline transition-colors duration-150 ease-in-out hover:border-secondary-accent hover:bg-secondary-accent hover:text-background sm:flex-initial"
                 >
                   Live Demo
                   <span aria-hidden="true">↗</span>
@@ -214,109 +363,161 @@ onBeforeUnmount(() => {
                   :href="activeProject.repoUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="action-btn action-btn--secondary"
+                  class="inline-flex flex-auto items-center justify-center gap-2 rounded-md border border-primary bg-transparent px-4 py-2.5 font-lilita text-sm font-normal tracking-wider whitespace-nowrap text-secondary uppercase no-underline transition-colors duration-150 ease-in-out hover:border-secondary hover:bg-primary/25 hover:text-background sm:flex-initial"
                 >
                   Repository
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
-            </header>
-
-            <!-- Daftar Teknologi -->
-            <div class="sheet-section">
-              <h3 class="section-label">Teknologi</h3>
-              <ul class="tech-list" aria-label="Teknologi yang digunakan">
-                <li
-                  v-for="(tech, techIndex) in activeProject.technologies"
-                  :key="techIndex"
-                  class="tech-badge"
-                >
-                  {{ tech }}
-                </li>
-              </ul>
             </div>
 
-            <!-- Galeri Screenshot -->
-            <div class="sheet-section">
-              <div class="gallery-header">
-                <h3 class="section-label">Screenshot</h3>
-                <p class="desktop-hint">
-                  Klik 2× pada gambar untuk membuka preview (desktop)
-                </p>
-              </div>
-
-              <div class="screenshot-grid">
-                <figure
-                  v-for="(shot, shotIndex) in activeProject.screenshots"
-                  :key="shotIndex"
-                  class="screenshot-card"
+            <div class="flex flex-col gap-4 lg:col-span-7">
+              <div class="pr-7 pb-6">
+                <div
+                  class="relative aspect-16/10 w-full touch-pan-y select-none"
+                  @pointerdown="handleDeckPointerDown"
+                  @pointermove="handleDeckPointerMove"
+                  @pointerup="finishDeckDrag"
+                  @pointercancel="finishDeckDrag"
                 >
-                  <div
-                    class="screenshot-frame"
+                  <figure
+                    v-for="(shot, shotIndex) in activeProject.screenshots"
+                    :key="shotIndex"
+                    class="absolute inset-0 m-0 overflow-hidden rounded-lg border border-primary bg-foreground shadow-lg will-change-transform"
+                    :class="[
+                      getCardOffset(shotIndex) === 0
+                        ? isDeckDragging
+                          ? 'cursor-grabbing'
+                          : 'cursor-grab border-secondary-accent/70 shadow-xl'
+                        : 'cursor-pointer transition-all duration-300 ease-out',
+                      getCardOffset(shotIndex) === 0 && !isDeckDragging
+                        ? 'transition-all duration-300 ease-out'
+                        : '',
+                    ]"
+                    :style="getDeckCardStyle(shotIndex)"
+                    @click="
+                      getCardOffset(shotIndex) !== 0 && selectShot(shotIndex)
+                    "
                     @dblclick="
+                      getCardOffset(shotIndex) === 0 &&
                       handleScreenshotDblClick(shot, shotIndex, activeProject)
                     "
                   >
                     <img
                       :src="shot"
                       :alt="`Screenshot ${formatOrder(shotIndex)} dari ${activeProject.title}`"
-                      class="screenshot-img"
+                      class="block h-full w-full object-cover select-none"
                       draggable="false"
                     />
-                  </div>
-                  <figcaption class="screenshot-caption">
-                    <span>FIG. {{ formatOrder(shotIndex) }}</span>
-                  </figcaption>
-                </figure>
+                  </figure>
+                </div>
+              </div>
+
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 pt-1"
+              >
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    :disabled="totalActiveShots <= 1"
+                    aria-label="Gambar sebelumnya"
+                    class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-primary bg-transparent font-sans text-sm font-semibold text-secondary transition-colors duration-150 hover:border-secondary hover:bg-primary/25 hover:text-background disabled:cursor-not-allowed disabled:opacity-40"
+                    @click="prevShot"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    :disabled="totalActiveShots <= 1"
+                    aria-label="Gambar berikutnya"
+                    class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-primary bg-transparent font-sans text-sm font-semibold text-secondary transition-colors duration-150 hover:border-secondary hover:bg-primary/25 hover:text-background disabled:cursor-not-allowed disabled:opacity-40"
+                    @click="nextShot"
+                  >
+                    →
+                  </button>
+                </div>
+
+                <div
+                  v-if="totalActiveShots > 1"
+                  class="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Pilih urutan screenshot"
+                >
+                  <button
+                    v-for="(_, dotIndex) in activeProject.screenshots"
+                    :key="dotIndex"
+                    type="button"
+                    :aria-label="`Tampilkan screenshot ${formatOrder(dotIndex)}`"
+                    :aria-selected="activeShotIndex === dotIndex"
+                    class="h-2 cursor-pointer rounded-full border-0 transition-all duration-200"
+                    :class="
+                      activeShotIndex === dotIndex
+                        ? 'w-6 bg-secondary-accent'
+                        : 'w-2 bg-primary hover:bg-highlight'
+                    "
+                    @click="selectShot(dotIndex)"
+                  ></button>
+                </div>
               </div>
             </div>
           </article>
 
-          <p v-else class="empty-state">
+          <p v-else class="m-0 py-10 text-center text-highlight">
             Belum ada data project untuk ditampilkan.
           </p>
         </Transition>
       </div>
     </div>
 
-    <!-- Modal Preview Gambar (Khusus Desktop, Drag dengan Mouse) -->
     <Teleport to="body">
-      <Transition name="modal-fade">
+      <Transition
+        enter-active-class="transition-opacity duration-200 ease-in-out"
+        leave-active-class="transition-opacity duration-200 ease-in-out"
+        enter-from-class="opacity-0"
+        leave-to-class="opacity-0"
+      >
         <div
           v-if="preview"
-          class="preview-overlay"
+          class="fixed inset-0 z-200 flex flex-col bg-footer/95 font-sans text-foreground"
           role="dialog"
           aria-modal="true"
           :aria-label="`Preview ${preview.alt}`"
         >
-          <div class="preview-topbar">
-            <div class="preview-info">
-              <span class="preview-counter">
+          <div
+            class="relative z-20 flex items-center justify-between gap-4 border-b border-primary/25 bg-background/95 px-6 py-3.5"
+          >
+            <div class="flex min-w-0 items-baseline gap-3">
+              <span
+                class="shrink-0 font-lilita text-sm tracking-wider text-primary"
+              >
                 {{ formatOrder(preview.shotIndex) }} /
                 {{ formatOrder(preview.totalShots - 1) }}
               </span>
-              <span class="preview-title">{{ preview.projectTitle }}</span>
+              <span
+                class="truncate font-lilita text-base font-normal tracking-wide text-foreground"
+              >
+                {{ preview.projectTitle }}
+              </span>
             </div>
-
-            <span class="preview-hint">
-              Tahan &amp; geser mouse untuk menggeser gambar
-            </span>
 
             <button
               type="button"
-              class="preview-close-btn"
+              class="shrink-0 cursor-pointer rounded border border-primary/55 bg-secondary px-3.5 py-1.5 font-lilita text-xs font-normal tracking-wider text-foreground uppercase transition-colors duration-150 ease-in-out hover:border-secondary-accent hover:bg-secondary-accent hover:text-background"
               @click="closePreview"
             >
               Close [Esc]
             </button>
           </div>
 
-          <div class="preview-stage" @click.self="handleStageClick">
+          <div
+            class="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-6"
+            @click.self="handleStageClick"
+          >
             <img
               :src="preview.src"
               :alt="preview.alt"
-              class="preview-img"
-              :class="{ 'is-dragging': isDragging }"
+              class="block h-auto max-w-full rounded border border-highlight/55 shadow-2xl shadow-footer/70 select-none will-change-transform"
+              :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
               :style="previewImageStyle"
               draggable="false"
               @mousedown="startMouseDrag"
@@ -327,553 +528,3 @@ onBeforeUnmount(() => {
     </Teleport>
   </section>
 </template>
-
-<style scoped>
-.folder-shell {
-  --paper: var(--color-foreground);
-  --paper-inactive: color-mix(
-    in srgb,
-    var(--color-foreground) 62%,
-    var(--color-primary)
-  );
-  --paper-back: var(--color-primary);
-  --paper-tint: color-mix(
-    in srgb,
-    var(--color-foreground) 82%,
-    var(--color-primary)
-  );
-  --ink: var(--color-background);
-  --ink-secondary: var(--color-secondary);
-  --ink-muted: var(--color-highlight);
-  --line: color-mix(in srgb, var(--color-primary) 72%, var(--color-highlight));
-  --accent: var(--color-secondary-accent);
-  --shadow-ink: var(--color-footer);
-
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px 16px 40px;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  box-sizing: border-box;
-}
-
-.folder-shell *,
-.folder-shell *::before,
-.folder-shell *::after {
-  box-sizing: border-box;
-}
-
-/* ---------- Folder Tabs ---------- */
-.folder-tabs {
-  display: flex;
-  align-items: flex-end;
-  gap: 0;
-  padding: 8px 20px 0;
-  margin-bottom: -1px;
-  position: relative;
-  z-index: 2;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.folder-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.folder-tab {
-  position: relative;
-  flex: 0 0 auto;
-  min-width: 96px;
-  height: 38px;
-  padding: 0 28px;
-  margin-right: -12px;
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1;
-  transition:
-    color 0.16s ease,
-    height 0.16s ease;
-}
-
-.tab-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.tab-bg-shape {
-  fill: var(--paper-inactive);
-  transition: fill 0.16s ease;
-}
-
-.tab-bg-stroke {
-  stroke: var(--line);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.folder-tab:hover:not(.is-active) {
-  color: var(--ink);
-  z-index: 2;
-}
-
-.folder-tab:hover:not(.is-active) .tab-bg-shape {
-  fill: var(--paper-tint);
-}
-
-.folder-tab:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -3px;
-}
-
-.folder-tab.is-active {
-  height: 44px;
-  color: var(--ink);
-  z-index: 4;
-}
-
-.folder-tab.is-active .tab-bg-shape {
-  fill: var(--paper);
-}
-
-.folder-tab.is-active .tab-bg-stroke {
-  stroke: var(--line);
-}
-
-.tab-number {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  line-height: 1;
-  padding-top: 2px;
-}
-
-/* ---------- Folder Jacket & Body ---------- */
-.folder-jacket {
-  position: relative;
-  padding-top: 6px;
-  background-color: var(--paper-back);
-  border-radius: 12px;
-  box-shadow:
-    0 2px 0 color-mix(in srgb, var(--shadow-ink) 12%, transparent),
-    0 20px 44px color-mix(in srgb, var(--shadow-ink) 28%, transparent);
-}
-
-.folder-body {
-  position: relative;
-  z-index: 1;
-  background-color: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 28px;
-  min-height: 440px;
-}
-
-.folder-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-/* ---------- Header ---------- */
-.sheet-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.header-main {
-  max-width: 680px;
-}
-
-.sheet-meta {
-  margin: 0 0 8px;
-  padding-left: 10px;
-  border-left: 3px solid var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.sheet-title {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.sheet-description {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink-muted);
-}
-
-.sheet-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease;
-}
-
-.action-btn--primary {
-  background-color: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
-}
-
-.action-btn--primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
-}
-
-.action-btn--secondary {
-  background-color: transparent;
-  color: var(--ink-secondary);
-  border: 1px solid var(--line);
-}
-
-.action-btn--secondary:hover {
-  border-color: var(--ink-secondary);
-  background-color: var(--paper-tint);
-  color: var(--ink);
-}
-
-/* ---------- Sections ---------- */
-.sheet-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.section-label {
-  margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tech-badge {
-  padding: 5px 11px;
-  background-color: var(--paper-tint);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  color: var(--ink-secondary);
-}
-
-/* ---------- Gallery ---------- */
-.gallery-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.desktop-hint {
-  margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.screenshot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 18px;
-}
-
-.screenshot-card {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.screenshot-frame {
-  aspect-ratio: 16 / 10;
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background-color: var(--paper-tint);
-  cursor: zoom-in;
-  user-select: none;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.screenshot-frame:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--shadow-ink) 16%, transparent);
-}
-
-.screenshot-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-  -webkit-user-drag: none;
-  transition: transform 0.25s ease;
-}
-
-.screenshot-frame:hover .screenshot-img {
-  transform: scale(1.025);
-}
-
-.screenshot-caption {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-}
-
-.empty-state {
-  margin: 0;
-  padding: 40px 0;
-  text-align: center;
-  color: var(--ink-muted);
-}
-
-/* ---------- Desktop Preview Modal (Teleport ke body) ---------- */
-.preview-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  background-color: color-mix(in srgb, var(--color-footer) 94%, transparent);
-  color: var(--color-foreground);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.preview-topbar {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 24px;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--color-primary) 24%, transparent);
-  background-color: color-mix(
-    in srgb,
-    var(--color-background) 96%,
-    transparent
-  );
-}
-
-.preview-info {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-}
-
-.preview-counter {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.preview-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-foreground);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.preview-hint {
-  font-size: 11px;
-  color: var(--color-primary);
-  white-space: nowrap;
-}
-
-.preview-close-btn {
-  flex-shrink: 0;
-  padding: 7px 14px;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
-  border-radius: 4px;
-  background-color: var(--color-secondary);
-  color: var(--color-foreground);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.preview-close-btn:hover {
-  background-color: var(--color-secondary-accent);
-  color: var(--color-background);
-  border-color: var(--color-secondary-accent);
-}
-
-.preview-stage {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.preview-img {
-  display: block;
-  max-width: 90vw;
-  height: auto;
-  border: 1px solid color-mix(in srgb, var(--color-highlight) 55%, transparent);
-  border-radius: 4px;
-  box-shadow: 0 24px 60px
-    color-mix(in srgb, var(--color-footer) 70%, transparent);
-  cursor: grab;
-  user-select: none;
-  -webkit-user-drag: none;
-  will-change: transform;
-}
-
-.preview-img.is-dragging {
-  cursor: grabbing;
-}
-
-/* ---------- Transitions ---------- */
-.sheet-swap-enter-active,
-.sheet-swap-leave-active {
-  transition:
-    opacity 0.16s ease,
-    transform 0.16s ease;
-}
-
-.sheet-swap-enter-from {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.sheet-swap-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-.modal-fade-enter-active,
-.modal-fade-leave-active {
-  transition: opacity 0.18s ease;
-}
-
-.modal-fade-enter-from,
-.modal-fade-leave-to {
-  opacity: 0;
-}
-
-/* ---------- Responsive (Mobile) ---------- */
-@media (max-width: 767px) {
-  .folder-shell {
-    padding: 16px 12px 32px;
-  }
-
-  .folder-tabs {
-    padding: 6px 12px 0;
-  }
-
-  .folder-tab {
-    min-width: 78px;
-    height: 36px;
-    padding: 0 22px;
-  }
-
-  .folder-tab.is-active {
-    height: 42px;
-  }
-
-  .folder-body {
-    padding: 20px 16px;
-  }
-
-  .sheet-header {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .sheet-actions {
-    width: 100%;
-  }
-
-  .action-btn {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  .desktop-hint {
-    display: none;
-  }
-
-  .screenshot-frame {
-    cursor: default;
-  }
-}
-</style>

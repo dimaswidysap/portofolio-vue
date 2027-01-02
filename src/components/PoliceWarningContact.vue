@@ -8,7 +8,7 @@ import Myrrh from "@/components/Myrrh.vue";
     aria-label="Contact Warning Sign"
   >
     <div
-      class="sign-plate rotate-3 mt-40 md:mt-10 relative w-full max-w-2xl overflow-hidden rounded-[3px] border-[3px] bg-[#e6b314] text-[#141414]"
+      class="sign-plate rotate-3 mt-40 scale-70 md:mt-10 relative w-full max-w-2xl overflow-hidden rounded-[3px] border-[3px] bg-[#e6b314] text-[#141414]"
     >
       <!-- Lapisan tekstur/kilau cat matte (cahaya dari kiri-atas mengikuti baut Myrrh) -->
       <div
@@ -27,7 +27,7 @@ import Myrrh from "@/components/Myrrh.vue";
       <div class="relative z-20 p-3 sm:p-4">
         <div class="px-4 py-7 text-center sm:px-8 sm:py-9">
           <h2
-            class="font-montserrat text-[clamp(3.2rem,11vw,6.2rem)] font-black leading-[0.9] tracking-[-0.03em] text-[#141414] select-none"
+            class="font-poppins text-[clamp(3.2rem,11vw,6.2rem)] font-black leading-[0.9] tracking-[-0.03em] text-[#141414] select-none"
           >
             CONTACT
           </h2>
@@ -37,9 +37,7 @@ import Myrrh from "@/components/Myrrh.vue";
             <div
               class="inline-flex bg-red-900 absolute w-full items-center justify-center px-6 py-2.5 text-foreground border-y-[3px] border-[#141414]"
             >
-              <span
-                class="font-montserrat text-foreground font-black sm:text-xl"
-              >
+              <span class="font-poppins text-foreground font-black sm:text-xl">
                 GET IN TOUCH
               </span>
             </div>
